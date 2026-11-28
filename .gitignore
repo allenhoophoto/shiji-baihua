@@ -1,0 +1,35 @@
+# ---- 构建产物 ----
+史记Android/build/
+史记Android/app/build/
+史记Android/.gradle/
+史记Android/local.properties
+*.apk
+*.aab
+
+# ---- 生成的合成页（由 builder/build_mobile.py 产出，不入库）----
+构建源文件/index_mobile.html
+
+# ---- 调试截图（根目录下划线打头的工作截图）----
+_*.png
+_*.jpg
+
+# ---- 历史截图目录（体积大，按需在 docs/ 里放精选图）----
+截图/
+
+# ---- 早期网页版原型（已被 构建源文件/app_m.html + 史记Android 取代）----
+史记.html
+构建源文件/app.html
+构建源文件/data.json
+
+# ---- 海报原图（docs/poster.png 已有同名版本）----
+海报/
+
+# ---- 数据抓取残留（空壳页 / epub 目录）----
+构建源文件/w*.html
+构建源文件/toc.ncx
+
+# ---- 杂项 ----
+.DS_Store
+.idea/
+*.iml
+*.log

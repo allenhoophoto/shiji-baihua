@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0c0a">
+<title>史記</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --sat:0px; --sab:0px;
+  --bar:48px; --tab:54px;
+  --t1:clamp(26px, 6.8vw, 34px); --t2:clamp(18px, 4.6vw, 23px); --t3:clamp(16px, 3.95vw, 19px);
+  --t4:clamp(12.5px, 3.2vw, 15px); --t5:clamp(10px, 2.6vw, 12px);
+  --rl:clamp(12.5px, 3.4vw, 15px);
+  --rfs:17px;
+  --rw:400;
+  --serif:'Noto Serif SC','Noto Serif CJK SC','Songti SC','STSong','Source Han Serif SC',serif;
+}
+html[data-theme="night"]{
+  --bg:#0e0c0a; --bg2:#151210; --bg3:#1f1a15; --card:#171310;
+  --tx:#d8cdb7; --tx2:#9a8d77; --tx3:#665c4d;
+  --line:rgba(214,192,158,.12); --line2:rgba(214,192,158,.24);
+  --zhu:#a03d29; --zhu-s:rgba(160,61,41,.13);
+  --qing:#6d8d99; --jin:#b8964f; --shade:rgba(0,0,0,.55);
+  --noise:.045;
+  --barbg:#14110f;
+}
+html[data-fw="285"] .tx p{font-weight:285}
+html[data-fw="300"] .tx p{font-weight:300}
+html[data-fw="400"] .tx p{font-weight:400}
+html[data-theme="day"]{
+  --bg:#eae2d2; --bg2:#f1ebde; --bg3:#e3d9c6; --card:#f3ecdf;
+  --tx:#2b241d; --tx2:#6b5f50; --tx3:#94877a;
+  --line:rgba(43,36,29,.13); --line2:rgba(43,36,29,.24);
+  --zhu:#9c3b26; --zhu-s:rgba(156,59,38,.1);
+  --qing:#47697a; --jin:#8a6c34; --shade:rgba(80,64,40,.2);
+  --noise:.028;
+  --barbg:#f0eadd;
+}
+html,body{height:100%}
+html{overflow-x:hidden;scroll-behavior:auto}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{width:0;height:0;display:none;background:transparent}
+::-webkit-scrollbar-thumb,::-webkit-scrollbar-track{display:none}
+body{
+  background:var(--bg);color:var(--tx);font-family:var(--serif);
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  padding-top:calc(var(--bar) + var(--sat) + var(--hh,0px));
+  padding-bottom:0;
+  transition:background .35s,color .35s;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:var(--noise);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:none}
+::selection{background:var(--zhu);color:#f4ead7}
+.sc{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+/* ---------- 顶栏 ---------- */
+.bar{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  display:flex;align-items:center;gap:6px;
+  height:calc(var(--bar) + var(--sat));
+  padding:var(--sat) 10px 0 16px;
+  background:var(--barbg);
+  backdrop-filter:blur(16px) saturate(1.15);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-size:19px;font-weight:600;letter-spacing:.22em;line-height:1}
+.brand i{font-style:normal;color:var(--zhu)}
+.sp{flex:1}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--tx2);transition:background .2s}
+.ib:active{background:var(--bg3)}
+.ib svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* ---------- 书封 hero ---------- */
+.hero{position:fixed;top:calc(var(--bar) + var(--sat));left:0;right:0;z-index:3;cursor:pointer;pointer-events:auto;
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  padding:7vw 0 6.2vw;
+  overflow:hidden;overflow-anchor:none;background:var(--bg);
+  background-image:radial-gradient(120% 90% at 20% 0%,rgba(184,150,79,.09),transparent 60%),
+             radial-gradient(100% 80% at 95% 100%,rgba(109,141,153,.07),transparent 62%)}
+.hero::after{content:'';position:absolute;left:16px;right:16px;bottom:0;height:1px;background:var(--line)}
+.hbody{display:flex;flex-direction:column;align-items:center;text-align:center}
+.hk{font-size:10.5px;letter-spacing:.5em;color:var(--tx3);text-indent:.5em}
+.hbrand{margin-top:2.6vw;display:flex;align-items:baseline;gap:1.9vw;font-size:min(12.6vw,50px);font-weight:900;line-height:.94;color:var(--tx)}
+.hbrand b{font-weight:900;color:var(--zhu)}
+.hrule{width:min(12vw,46px);height:1px;background:var(--jin);opacity:.5;margin:3.8vw 0 3vw}
+.ha{font-size:12px;letter-spacing:.34em;color:var(--tx2);text-indent:.34em;font-weight:400}
+.hq{margin-top:6vw;font-size:12.5px;letter-spacing:.15em;color:var(--tx2);text-indent:.15em;line-height:1.9}
+.hs{margin-top:1.6vw;font-size:9.5px;letter-spacing:.12em;color:var(--tx3)}
+
+/* ---------- 续读 ---------- */
+.resume{display:flex;align-items:center;gap:12px;margin:16px 16px 0;padding:13px 14px;
+  background:var(--bg2);border:1px solid var(--line);border-left:2px solid var(--zhu)}
+.rs-l{width:22px;height:22px;flex:none;display:grid;place-items:center;font-size:11px;color:#f3e7d1;background:var(--zhu);border-radius:1px}
+.rs-t{flex:1;min-width:0}
+.rs-k{font-size:9.5px;letter-spacing:.24em;color:var(--tx3)}
+.rs-n{font-size:14px;letter-spacing:.08em;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-a{font-size:15px;color:var(--tx3)}
+
+/* ---------- 五体 ---------- */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:14px 16px 0}
+.fv{padding:9px 0 8px;text-align:center;background:var(--bg2);border:1px solid var(--line);
+  transition:background .2s,border-color .2s}
+.fv:active{background:var(--bg3)}
+.fv b{display:block;font-size:19px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.fv s{display:block;text-decoration:none;font-size:10px;letter-spacing:.12em;color:var(--tx2);margin-top:5px}
+.fv.on{background:var(--zhu-s);border-color:rgba(160,61,41,.5)}
+.fv.on b{color:var(--zhu)}
+
+/* ---------- 列表 ---------- */
+.sec{display:flex;align-items:baseline;justify-content:space-between;padding:22px 18px 10px}
+.sec h2{font-size:11px;letter-spacing:.3em;color:var(--tx3);font-weight:400}
+.sec .c{font-size:10px;letter-spacing:.14em;color:var(--tx3)}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0}
+#pin-dian .rows{padding:0 18px}
+.row{position:relative;display:block;min-height:76px;padding:10px 11px 11px;content-visibility:auto;contain-intrinsic-size:auto 78px;
+  border:1px solid var(--line);background:var(--bg2);transition:background .2s,border-color .2s}
+.row:active{background:var(--bg3)}
+.rno{position:absolute;top:8px;right:9px;width:auto;font-size:9.5px;color:var(--tx3);
+  opacity:.75;letter-spacing:0;font-variant-numeric:tabular-nums}
+.rt{min-width:0}
+.rn{font-size:var(--t3);font-weight:600;letter-spacing:.06em;line-height:1.34;padding-right:22px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rs{font-size:9.5px;color:var(--tx3);letter-spacing:.1em;margin-top:7px}
+.chev{width:16px;height:16px;flex:none;stroke:var(--tx3);fill:none;stroke-width:1.4}
+.rgl{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--zhu);opacity:.55}
+.rmeta{margin-top:9px;display:flex;align-items:center}
+
+/* ---------- 题解 ---------- */
+.dao{margin:2px 0 20px;padding:14px 15px 13px;background:var(--bg2);
+  border:1px solid var(--line);border-left:2px solid var(--jin)}
+.dao-h{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:.3em;color:var(--jin);margin-bottom:10px}
+.dao-h i{flex:none;width:5px;height:5px;background:var(--jin);transform:rotate(45deg)}
+.dao-t{font-size:12.5px;line-height:1.98;color:var(--tx2);text-align:justify}
+.dao-t.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.dao-m{margin-top:10px;font-size:9.5px;letter-spacing:.18em;color:var(--jin);opacity:.85}
+
+/* ---------- 原文 / 对照 ---------- */
+.tx p{position:relative}
+.tx .yd{font-size:calc(var(--rfs) - 2.5px);line-height:2;color:var(--tx3);
+  letter-spacing:.03em;padding-left:10px;margin:-6px 0 15px;border-left:2px solid var(--line2)}
+.tx.yuan{font-size:calc(var(--rfs) - .5px);line-height:2.1;letter-spacing:.06em}
+.tx.yuan p{color:var(--tx)}
+.tx.yuan p+p{margin-top:1.05em}
+p.mk::after{content:'◆';position:absolute;right:-13px;top:.7em;font-size:7.5px;color:var(--zhu);opacity:.85}
+p.hlit{animation:hlFade 2.2s ease-out}
+.tx p{-webkit-user-select:text;user-select:text}
+.sli .sls em{font-style:normal;color:var(--zhu)}
+@keyframes hlFade{0%{background:rgba(160,61,41,.34)}55%{background:rgba(160,61,41,.22)}100%{background:transparent}}
+
+/* ---------- 段位 ---------- */
+.pnav{position:fixed;left:14px;bottom:calc(16px + var(--sab));z-index:12;
+  display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:20px;
+  background:color-mix(in srgb,var(--bg2) 94%,transparent);border:1px solid var(--line2);
+  color:var(--tx2);font-size:10px;letter-spacing:.1em;backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:opacity .22s;font-variant-numeric:tabular-nums}
+.pnav.on{opacity:1;pointer-events:auto}
+.pnav:active{background:var(--bg3)}
+
+/* ---------- 段落目录 ---------- */
+.pit{display:flex;gap:10px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:13.5px;letter-spacing:.03em}
+.pit.on{background:var(--zhu-s)}
+.pit-c{font-size:9.5px;color:var(--tx3);width:24px;flex:none;text-align:right;padding-top:3px}
+.pit-t{font-size:12.5px;line-height:1.72;color:var(--tx2)}
+
+/* ---------- 书签摘录页 ---------- */
+.marks{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;flex-direction:column}
+.marks.on{display:flex}
+.mkbar{display:flex;align-items:center;height:calc(var(--bar) + var(--sat));padding:var(--sat) 12px 0 16px;
+  border-bottom:1px solid var(--line);flex:none;background:var(--bg)}
+.mkbar .t{flex:1;font-size:13px;letter-spacing:.3em;color:var(--tx2)}
+.mkbody{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.mksec{display:flex;align-items:baseline;justify-content:space-between;padding:20px 18px 6px;
+  font-size:10px;letter-spacing:.26em;color:var(--tx3)}
+.mki{position:relative;padding:13px 18px 13px 20px;border-bottom:1px solid var(--line)}
+.mki:active{background:var(--bg2)}
+.mki::before{content:'';position:absolute;left:9px;top:17px;width:2px;height:14px;background:var(--zhu);opacity:.55}
+.mki-t{font-size:14px;line-height:1.78;letter-spacing:.02em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mki-m{font-size:9.5px;letter-spacing:.12em;color:var(--tx3);margin-top:9px;display:flex;gap:12px}
+.mki-d{position:absolute;right:12px;bottom:12px;padding:5px 9px;font-size:9px;color:var(--tx3);letter-spacing:.1em}
+.mkempty{padding:64px 18px;text-align:center;color:var(--tx3);font-size:11.5px;letter-spacing:.22em;line-height:2.1}
+
+/* 备份 */
+.bk{margin:16px;padding:15px 15px 13px;border:1px solid var(--line);background:var(--bg2)}
+.bk-h{font-size:10px;letter-spacing:.26em;color:var(--jin);margin-bottom:8px}
+.bk-t{font-size:10px;color:var(--tx3);line-height:1.85;letter-spacing:.06em}
+.bkarea{width:100%;height:88px;margin-top:11px;padding:9px;border:1px solid var(--line);
+  background:var(--bg);color:var(--tx2);font-size:10px;line-height:1.6;font-family:ui-monospace,monospace;resize:none}
+.bk-r{display:flex;gap:8px;margin-top:11px}
+.bk-b{flex:1;padding:11px 0;text-align:center;font-size:11px;letter-spacing:.12em;
+  border:1px solid var(--line2);background:var(--bg);color:var(--tx)}
+.bk-b:active{background:var(--bg3)}
+.bk-b.zhu{border-color:rgba(160,61,41,.45);color:var(--zhu)}
+
+/* 人物详情 */
+.pd-n{font-size:27px;letter-spacing:.12em;line-height:1.2}
+.pd-z{font-size:11px;color:var(--tx2);letter-spacing:.16em;margin-top:9px}
+.pd-tag{display:inline-block;font-size:9.5px;letter-spacing:.14em;color:var(--jin);
+  border:1px solid var(--line2);padding:3px 7px;margin-top:12px}
+.pd-b{font-size:13px;line-height:1.98;color:var(--tx2);margin-top:15px;text-align:justify}
+.pd-g{padding:20px 0 4px;font-size:10px;letter-spacing:.26em;color:var(--tx3)}
+.pd-s{padding:12px 0;border-bottom:1px solid var(--line)}
+.pd-s:active{background:var(--bg2)}
+.pd-sj{font-size:10px;letter-spacing:.16em;color:var(--jin)}
+.pd-st{font-size:13px;line-height:1.85;margin-top:7px;color:var(--tx2)}
+.toast{position:fixed;left:50%;bottom:calc(76px + var(--sab));transform:translateX(-50%) translateY(8px);
+  z-index:60;padding:9px 16px;border-radius:2px;background:var(--tx);color:var(--bg);
+  font-size:11.5px;letter-spacing:.1em;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:.94;transform:translateX(-50%) translateY(0)}
+.shpad{padding:0 18px}
+.yth{font-size:10.5px;letter-spacing:.06em;color:var(--jin);background:var(--bg2);
+  border-left:2px solid var(--jin);padding:9px 12px;line-height:1.8;margin:0 0 16px}
+/* ---- 人物详情 ---- */
+.pers{z-index:55}
+#qs{z-index:56}
+#qs .rwrap{max-width:640px;padding:calc(66px + var(--sat)) 22px 100px}
+.qd-k{font-size:9.5px;letter-spacing:.32em;color:var(--tx3);text-transform:uppercase}
+.qd-h{font-size:30px;font-weight:700;letter-spacing:.1em;color:var(--tx);margin-top:12px;line-height:1.25}
+.qd-py{font-size:10.5px;letter-spacing:.16em;color:var(--tx3);margin-top:9px}
+.qd-rule{height:1px;background:var(--line);margin:20px 0 0}
+.qd-df{font-size:14.5px;line-height:2.05;color:var(--tx);margin-top:20px;letter-spacing:.01em}
+.qd-qr{margin-top:22px;padding-left:14px;border-left:2px solid var(--zhu)}
+.qd-qt{font-size:14px;line-height:2;color:var(--tx);letter-spacing:.02em}
+.qd-src{margin-top:11px;font-size:11px;letter-spacing:.05em;color:var(--tx3)}
+.qd-par{margin-top:24px}
+.qd-pl{font-size:9.5px;letter-spacing:.3em;color:var(--tx3);margin-bottom:11px}
+.qd-pt{font-size:13px;line-height:2.05;color:var(--tx2)}
+.qd-go{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;
+  margin-top:26px;padding:15px 16px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--tx);font-size:13.5px;letter-spacing:.06em;text-align:left;
+  transition:background .24s}
+.qd-go:active{background:var(--bg3)}
+.qd-go i{font-style:normal;color:var(--jin);font-size:11px;letter-spacing:.14em}
+.pers .rbar{background:var(--barbg);border-bottom:1px solid var(--line)}
+.pers .rbody{clip-path:none}
+.pers .rwrap{max-width:640px;padding:calc(64px + var(--sat)) 15px 104px}
+.pp-name{font-size:28px;letter-spacing:.12em;color:var(--tx)}
+.pp-meta{font-size:11px;letter-spacing:.08em;color:var(--tx3);margin-top:9px}
+.pp-tagline{font-size:12.5px;line-height:1.8;color:var(--jin);margin-top:6px}
+.pp-bio{font-size:14px;line-height:2.05;color:var(--tx2);margin-top:16px;
+  padding:14px 15px;background:var(--bg2);border-left:2px solid var(--jin)}
+.pp-stat{font-size:10px;letter-spacing:.1em;color:var(--tx3);margin-top:15px}
+.pp-jchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.pp-jchip{font-size:10.5px;letter-spacing:.06em;color:var(--jin);border:1px solid rgba(184,150,79,.34);
+  padding:3px 7px 4px;border-radius:1px}
+.ps-sec{margin-top:28px}
+.ps-h{display:flex;justify-content:space-between;align-items:baseline;
+  font-size:11px;letter-spacing:.12em;color:var(--jin);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ps-go{color:var(--tx3);letter-spacing:.1em}
+.ps-e{padding:15px 0 12px;border-bottom:1px solid var(--line)}
+.ps-e .pe-k{font-size:9.5px;letter-spacing:.1em;color:var(--tx3);margin-bottom:7px}
+.ps-e .pe-t{font-size:14.5px;line-height:2.05;color:var(--tx)}
+.ps-e .pe-go{display:inline-block;margin-top:9px;font-size:10px;letter-spacing:.1em;color:var(--jin)}
+.ps-sec.col .ps-e{display:none}
+.ps-h{cursor:pointer}
+.ps-h .ps-more{font-size:9.5px;color:var(--tx3);letter-spacing:.08em}
+.pe-m{font-size:9px;letter-spacing:.08em;color:var(--jin);border:1px solid rgba(184,150,79,.3);padding:1px 4px 0;margin-left:7px;vertical-align:1px}
+
+/* ---- 十表 ---- */
+.bsec{margin:30px 0 6px;border-top:1px solid var(--line);padding-top:16px}
+.bhd{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;margin-bottom:12px}
+.bhd .bk{font-size:10px;letter-spacing:.14em;color:var(--bg);background:var(--jin);padding:2px 6px 3px;border-radius:1px}
+.bhd .bn{font-size:16px;letter-spacing:.14em;color:var(--tx)}
+.bhd .bc2{font-size:10px;letter-spacing:.1em;color:var(--tx3)}
+.bsub{font-size:10px;letter-spacing:.08em;color:var(--tx3);margin:9px 0 0;line-height:1.7}
+.bsw{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--line);background:var(--bg2);margin-top:2px}
+.bsw::-webkit-scrollbar{height:0}
+.bt{border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.55;color:var(--tx)}
+.bt th{font-weight:400;color:var(--jin);background:var(--bg3);font-size:10.5px;letter-spacing:.1em;
+  padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap;text-align:left}
+.bt td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top;
+  min-width:104px;max-width:182px;white-space:normal;word-break:break-word}
+.bt tr:last-child td{border-bottom:none}
+.bt th:first-child,.bt td:first-child{position:sticky;left:0;z-index:2;background:var(--bg2);
+  border-right:1px solid var(--line);min-width:84px}
+.bt th:first-child{background:var(--bg3)}
+.bt .e{color:var(--tx3)}
+.bl{list-style:none;margin:0;padding:0}
+.bl li{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bl li:last-child{border-bottom:none}
+.bl .by{flex:none;width:78px;font-size:11px;line-height:1.7;color:var(--jin);letter-spacing:.04em}
+.bl .bx{font-size:12.5px;line-height:1.75;color:var(--tx);word-break:break-word}
+.bl .bx i{font-style:normal;color:var(--tx3);padding:0 4px}
+.sheet .shb .segq{font-size:13.5px;line-height:1.9;color:var(--tx2);
+  padding:12px 14px;background:var(--bg2);border-left:2px solid var(--zhu);margin-bottom:6px}
+.row.done .rgl{opacity:.16}
+.rdone{flex:none;font-size:8.5px;letter-spacing:.16em;color:var(--zhu);
+  border:1px solid rgba(160,61,41,.42);padding:1px 4px 2px;margin-right:1px}
+.rpg{flex:none;font-size:10px;color:var(--tx3);letter-spacing:.04em;
+  font-variant-numeric:tabular-nums;margin-right:2px}
+.row.done .rn{color:var(--tx2)}
+
+/* ---------- 人物左侧栏 ---------- */
+.renwrap{display:flex;align-items:flex-start}
+.rail{width:62px;flex:none;position:fixed;left:0;top:calc(var(--bar) + var(--sat) + var(--phfull,0px));z-index:2;
+  height:calc(100vh - var(--bar) - var(--sat) - var(--tab) - var(--sab) - var(--phfull,0px));
+  display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--bg)}
+.railb{flex:1 1 0;min-height:0;position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px}
+.railb .rl-t{writing-mode:horizontal-tb;font-size:var(--rl);font-weight:700;letter-spacing:.1em;color:var(--tx);line-height:1;white-space:nowrap}
+.railb .rl-n{font-size:9.5px;font-weight:500;color:var(--tx3);font-variant-numeric:tabular-nums;letter-spacing:0}
+.railb.on .rl-t{color:var(--zhu)}
+.railb.on .rl-n{color:var(--zhu);opacity:.75}
+.railb.on::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--zhu)}
+.railb:active{background:var(--bg2)}
+.renmain{flex:1;min-width:0;padding-left:62px}
+/* 含左栏的四页：页头通栏铺满（左栏自页头下方开始） */
+.pwrap{padding:14px 18px 0}
+.renmain .qcnt{padding:0 0 10px}
+.renmain .qg{padding:13px 0}
+.renmain .tl{padding:2px 0 10px}
+.renmain .sbox{margin:14px 18px 0}
+.renmain .pcard{padding:15px 18px 14px}
+
+/* ---------- 二级页头 ---------- */
+.ph{padding:24px 18px 16px;
+  border-bottom:1px solid var(--line);
+  position:sticky;top:calc(var(--bar) + var(--sat));z-index:1;background:var(--bg)}
+.ph .k{font-size:9.5px;letter-spacing:.32em;color:var(--tx3)}
+.ph .t{font-size:var(--t1);font-weight:700;letter-spacing:.18em;margin-top:9px}
+.ph .d{font-size:var(--t4);line-height:1.9;color:var(--tx2);margin-top:9px;letter-spacing:.02em}
+
+/* ---------- 搜索框 ---------- */
+.sbox{display:flex;align-items:center;gap:9px;margin:14px 16px 0;padding:0 13px;height:44px;
+  background:var(--bg2);border:1px solid var(--line)}
+.sbox svg{width:15px;height:15px;stroke:var(--tx3);fill:none;stroke-width:1.5;flex:none}
+.sbox input{flex:1;background:none;border:none;outline:none;color:var(--tx);font-size:15px;letter-spacing:.03em}
+.sbox input::placeholder{color:var(--tx3);font-size:12.5px;letter-spacing:.1em}
+
+/* ---------- chips 横滑 ---------- */
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 16px 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 12px;border:1px solid var(--line);font-size:11.5px;letter-spacing:.08em;color:var(--tx2);background:transparent}
+.chip:active{background:var(--bg3)}
+.chip.on{background:var(--zhu);border-color:var(--zhu);color:#f4ead7}
+.chip .n{opacity:.5;margin-left:4px;font-size:10px}
+
+/* ---------- 人物 ---------- */
+.pcard{padding:16px 18px 15px;border-bottom:1px solid var(--line);position:relative}
+.pcard:active{background:var(--bg2)}
+.pch{display:flex;align-items:flex-start;gap:10px}
+.pn{font-size:var(--t3);font-weight:600;letter-spacing:.06em;line-height:1.28}
+.pz{font-size:10.5px;color:var(--tx3);letter-spacing:.1em;margin-top:5px}
+.ps{width:26px;height:26px;flex:none;display:grid;place-items:center;background:var(--zhu);color:#f4ead7;
+  font-size:10px;border-radius:1px;letter-spacing:0;opacity:.92}
+.prole{font-size:11.5px;color:var(--qing);letter-spacing:.06em;margin-top:9px;padding-left:8px;border-left:2px solid var(--qing)}
+.pbio{font-size:var(--t4);line-height:1.85;color:var(--tx2);margin-top:8px;letter-spacing:.01em;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pjs{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.pjs span{font-size:10.5px;color:var(--tx3);border-bottom:1px solid var(--line2);padding-bottom:1px}
+.empty{padding:64px 0;text-align:center;color:var(--tx3);font-size:12px;letter-spacing:.2em}
+
+/* ---------- 时代 ---------- */
+.tl{padding:6px 0 0;position:relative}
+.era{position:relative;padding:20px 0 22px}
+.era-e{font-size:var(--t5);letter-spacing:.2em;color:var(--jin)}
+.era-n{font-size:var(--t2);font-weight:700;letter-spacing:.16em;margin-top:7px;color:var(--tx)}
+.era-s{font-size:var(--t5);color:var(--tx3);letter-spacing:.12em;margin-top:6px}
+.era-d{font-size:var(--t4);line-height:1.85;color:var(--tx2);margin-top:9px}
+.ej{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ej span{font-size:10.5px;padding:4px 8px;border:1px solid var(--line);color:var(--tx2)}
+.ej span:active{background:var(--bg3)}
+.ej span.go{color:var(--zhu);border-color:rgba(160,61,41,.45)}
+
+/* ---------- 专题 ---------- */
+.tsec{padding:6px 0 4px}
+.tsec-h{padding:0 0 14px;border-bottom:1px solid var(--line)}
+.tsec-n{font-size:var(--t2);font-weight:700;letter-spacing:.16em;color:var(--tx)}
+.tsec-e{margin-top:7px;font-size:9.5px;letter-spacing:.18em;color:var(--tx3)}
+.tsec .tdesc{font-size:var(--t4);line-height:1.85;color:var(--tx2);margin-top:16px;padding:0}
+.tjs{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.tjs span{font-size:10.5px;padding:4px 8px;border:1px solid var(--line);color:var(--tx2)}
+.tjs span:active{background:var(--bg3)}
+.tjs.vert{flex-direction:column;gap:0;margin-top:16px;border-top:1px solid var(--line)}
+.tjs.vert span{width:100%;box-sizing:border-box;padding:13px 0;border:none;border-bottom:1px solid var(--line);
+  font-size:var(--t3);font-weight:600;letter-spacing:.06em;color:var(--tx);display:flex;align-items:center;justify-content:space-between}
+.tjs.vert span::after{content:'›';font-size:11px;color:var(--tx3);margin-left:10px}
+.tjs.vert span:active{background:var(--bg2)}
+
+/* ---------- 典故 ---------- */
+.qsbar{padding:0}
+.qsbar input{width:100%;box-sizing:border-box;background:var(--bg2);border:1px solid var(--line);color:var(--tx);
+  padding:12px 14px;font-size:13px;border-radius:2px;outline:none;font-family:inherit;letter-spacing:.04em}
+.qsbar input::placeholder{color:var(--tx3)}
+.qcnt{display:flex;justify-content:space-between;padding:0 18px 10px;font-size:10.5px;color:var(--tx3);letter-spacing:.06em}
+.qhint{opacity:.75}
+.qg{display:flex;align-items:center;gap:8px;padding:16px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--tx)}
+.qg .n{flex:1;font-size:var(--t3);font-weight:600;letter-spacing:.06em;color:var(--tx)}
+.qg .c{font-size:10.5px;color:var(--tx3);letter-spacing:.04em}
+.qg .ar{font-size:11px;color:var(--tx3);transition:transform .18s;display:inline-block}
+.qg.on{color:var(--jin)}
+.qg.on .ar{color:var(--jin)}
+.qc{padding:20px 18px 22px;border-bottom:1px solid var(--line);
+  content-visibility:auto;contain-intrinsic-size:auto 170px}
+#qList[data-f="本纪"] .qc:not([data-ty="本纪"]),
+#qList[data-f="表"] .qc:not([data-ty="表"]),
+#qList[data-f="书"] .qc:not([data-ty="书"]),
+#qList[data-f="世家"] .qc:not([data-ty="世家"]),
+#qList[data-f="列传"] .qc:not([data-ty="列传"]),
+#qList[data-f="其他"] .qc:not([data-ty="其他"]){display:none}
+.qim{font-size:var(--t3);font-weight:600;letter-spacing:.06em}
+.qpy{font-size:10.5px;font-weight:300;color:var(--tx3);letter-spacing:.03em;margin-left:9px}
+.qor{margin-top:13px;font-size:var(--t4);line-height:1.85;color:var(--tx2);padding-left:12px;border-left:2px solid var(--zhu);font-weight:300}
+.qdf{margin-top:10px;font-size:var(--t4);line-height:1.85;color:var(--tx3)}
+.qsrc{margin-top:11px;font-size:10.5px;color:var(--tx3);letter-spacing:.08em}
+.qsrc:active{color:var(--zhu)}
+
+/* ---------- 底部 tab ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
+  padding-bottom:var(--sab);
+  background:var(--barbg);
+  backdrop-filter:blur(18px) saturate(1.1);
+  border-top:1px solid var(--line)}
+.tab{position:relative;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--tx3)}
+.tab svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.45}
+.tab span{font-size:10px;letter-spacing:.16em}
+.tab{transition:color .24s ease}
+.tab.on{color:var(--zhu)}
+.tab.on::before{content:'';position:absolute;top:0;left:50%;margin-left:-9px;width:18px;height:2px;background:var(--zhu);opacity:.85;
+  animation:tabLine .28s cubic-bezier(.22,.61,.36,1) both}
+@keyframes tabLine{from{opacity:0;transform:scaleX(.3)}to{opacity:.85;transform:scaleX(1)}}
+
+/* ---------- 阅读页 ---------- */
+.reader{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;flex-direction:column}
+.reader.on{display:flex}
+.rbar{position:absolute;top:0;left:0;right:0;z-index:6;flex:none;display:flex;align-items:center;gap:2px;
+  height:calc(50px + var(--sat));padding:var(--sat) 4px 0;
+  border-bottom:1px solid var(--line);
+  background:var(--barbg);transition:opacity .18s ease}
+.rbar .ib{width:38px;height:38px;color:color-mix(in srgb,var(--tx) 80%,transparent)}
+.rbar .ib svg{width:18px;height:18px}
+.rtitle{flex:1;min-width:0;text-align:center;font-size:14px;letter-spacing:.1em;color:color-mix(in srgb,var(--tx) 82%,transparent);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.rbar .spacer{flex:none;width:38px}
+.rprog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--zhu);opacity:.5;width:0;transition:width .1s linear}
+.rbody{flex:1;min-width:0;margin-top:0;clip-path:inset(calc(50px + var(--sat)) 0 0 0);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.rbody.vert{overflow-x:auto;overflow-y:hidden}
+.rwrap{max-width:620px;margin:0 auto;padding:calc(70px + var(--sat)) 11px 34px}
+.rh{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.rh .v{font-size:10px;letter-spacing:.26em;color:var(--zhu)}
+.rh .n{font-size:25px;font-weight:700;letter-spacing:.12em;margin-top:8px;line-height:1.35}
+.rh .m{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:10.5px;letter-spacing:.1em;color:var(--tx3)}
+.tx p{font-size:var(--rfs);font-weight:var(--rw);line-height:1.95;text-indent:2em;margin-bottom:.72em;letter-spacing:.03em;text-align:justify;
+  overflow-wrap:break-word;word-break:normal;color:var(--tx)}
+.pg{display:flex;gap:9px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line)}
+.pgb{flex:1;min-width:0;border:1px solid var(--line);padding:11px 12px;background:var(--bg2)}
+.pgb:active{background:var(--bg3)}
+.pgb .d{font-size:9px;letter-spacing:.2em;color:var(--tx3)}
+.pgb .n{font-size:13px;letter-spacing:.06em;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgb.r{text-align:right}
+.pgb.empty{visibility:hidden}
+.nx{margin-top:38px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+.nx-d{font-size:9px;letter-spacing:.3em;color:var(--tx3)}
+.nx-t{margin-top:11px;display:block;padding:14px 0;font-size:14.5px;letter-spacing:.12em;color:var(--zhu);
+  background:var(--bg2);border:1px solid var(--line2)}
+.nx:active .nx-t{background:var(--bg3)}
+/* 阅读页底部功能条：与底栏同高，四等分 */
+.rfoot{flex:none;display:grid;grid-template-columns:repeat(4,1fr);z-index:7;
+  height:calc(var(--tab) + var(--sab));padding-bottom:var(--sab);
+  background:var(--barbg);backdrop-filter:blur(18px) saturate(1.1);
+  border-top:1px solid var(--line)}
+.rfbtn{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;color:var(--tx3);transition:color .2s ease}
+.rfbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.45}
+.rfbtn span{font-size:10px;letter-spacing:.16em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rfbtn:active{background:var(--bg2)}
+.rfbtn.on{color:var(--zhu)}
+
+/* 阅读页全屏：单击把书眉与底部功能件一并隐去，正文位置不动 ==================== */
+.reader.fs .rbar{display:none}
+.reader.fs .rfoot{display:none}
+.reader.fs .rbody{clip-path:none}
+.reader.fs.fs-top .rwrap,.reader.fs.fs-top .rwrap.vert{padding-top:18px}
+.reader.fs .rbody.vert{clip-path:none}
+
+
+
+
+/* ---------- 卷外：缘起 / 报任安书 ---------- */
+.story{position:fixed;inset:0;z-index:66;display:none;flex-direction:column;background:var(--bg);padding-top:var(--sat)}
+.story.on{display:flex}
+.sbar{flex:none;height:50px;display:flex;align-items:center;gap:0;padding:0 6px;
+  border-bottom:1px solid var(--line);background:var(--bg);position:relative;z-index:2}
+.sbar .ib{width:38px;height:38px;display:grid;place-items:center;color:var(--tx2)}
+.sbar .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.sbar .rtitle{flex:1;min-width:0;text-align:center;font-size:14px;letter-spacing:.1em;color:var(--tx)}
+.sbar .spacer{flex:none;width:38px}
+.sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.sbody .rwrap{max-width:620px;margin:0 auto;padding:26px 18px calc(50px + var(--sab))}
+.stsec{padding:10px 0 14px;border-bottom:1px solid var(--line);margin:18px 0 18px}
+.stsec:first-child{margin-top:0}
+.stk{font-size:9.5px;letter-spacing:.3em;color:var(--tx3)}
+.stt{font-size:calc(var(--t1) - 2px);font-weight:700;letter-spacing:.2em;margin-top:9px}
+.std{font-size:12px;letter-spacing:.08em;color:var(--tx2);margin-top:9px}
+.stp{font-size:calc(var(--t4) + 1px);line-height:1.95;text-indent:2em;margin-bottom:.72em;
+  color:var(--tx);text-align:justify;overflow-wrap:break-word}
+.stq{font-size:12.5px;line-height:1.95;color:var(--tx2);letter-spacing:.02em;
+  border-left:2px solid var(--line2);padding-left:12px;margin-bottom:26px}
+.stpair{margin-bottom:24px}
+.sty{font-size:calc(var(--rfs) - 1px);line-height:2.05;color:var(--tx);
+  border-left:2px solid var(--zhu);padding-left:12px;margin-bottom:10px;text-align:justify}
+.stb{font-size:12.5px;line-height:1.95;color:var(--tx3);padding-left:14px;text-align:justify}
+.stmu{margin:26px 0 14px;padding-left:10px;border-left:2px solid var(--jin)}
+.stmu b{display:block;font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--tx)}
+.stmu i{display:block;font-style:normal;font-size:10px;letter-spacing:.18em;color:var(--tx3);margin-top:6px}
+.stctr{text-align:center}
+.sttagwrap{text-align:center;border-bottom:1px solid var(--line);padding-bottom:22px;margin:8px 0 24px}
+.sttag{display:inline-block;padding:12px 26px;border:1px solid var(--jin);color:var(--jin);font-size:16px;letter-spacing:.22em;line-height:1;font-weight:400}
+.sttagsub{display:block;margin-top:12px;font-size:11px;letter-spacing:.2em;color:var(--tx3)}
+.bsdiv{text-align:center;font-size:10px;letter-spacing:.3em;color:var(--tx3);margin:36px 0 26px;padding-top:26px;border-top:1px solid var(--line)}
+.bsbai p{font-size:var(--rfs);line-height:2;color:var(--tx2);text-indent:2em;margin-bottom:.8em;text-align:justify}
+
+.storig{display:block;margin:30px auto 6px;padding:11px 24px;border:1px solid var(--jin);background:none;color:var(--jin);font-size:13px;letter-spacing:.22em;border-radius:2px}
+.storig:active{opacity:.65}
+#bao{z-index:68}
+.bssrc p{font-size:calc(var(--rfs) + 1px);line-height:2.1;text-indent:2em;margin-bottom:.8em;text-align:justify;color:var(--tx)}
+.bssrc .bhead{text-align:center;font-size:10px;letter-spacing:.28em;color:var(--tx3);margin:0 0 28px;text-indent:0}
+.bstl{text-align:center;margin:40px 0 28px}
+.bstl b{display:block;font-size:27px;font-weight:700;letter-spacing:.2em;line-height:1.32}
+.bstl i{display:block;font-style:normal;font-size:12px;letter-spacing:.08em;color:var(--tx2);margin-top:9px}
+.stend{text-align:center;font-size:10px;letter-spacing:.3em;color:var(--tx3);padding:30px 0 10px}
+
+/* 划词气泡 */
+.selbar{position:fixed;z-index:86;display:none;align-items:center;
+  background:var(--bg3);border:1px solid var(--line2);border-radius:3px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);padding:2px;overflow:hidden}
+.selbar.on{display:flex}
+.selbar b{font-weight:400;font-size:11.5px;letter-spacing:.14em;padding:11px 13px;color:var(--tx2);white-space:nowrap}
+.selbar b:active{background:var(--zhu-s);color:var(--zhu)}
+.selbar i{width:1px;height:18px;background:var(--line2)}
+
+/* 竖排 */
+.vwrap{height:100%;display:flex;flex-direction:row-reverse;align-items:flex-start;gap:26px;
+  min-width:max-content;padding:calc(70px + var(--sat)) 12px}
+.vwrap .tx{writing-mode:vertical-rl;height:calc(100% - 0px);text-align:justify}
+.vwrap .tx p{font-size:var(--rfs);margin:0 0 0 1.2em;line-height:2.05;text-indent:0;letter-spacing:.04em}
+.vwrap .rh{writing-mode:vertical-rl;border:none;border-right:1px solid var(--line);padding:0 18px 0 0;margin:0;flex:none}
+.vwrap .rh .n{font-size:22px}
+.vwrap .rh .m{flex-direction:column;align-items:flex-start;margin-top:14px;gap:6px}
+
+/* ---------- 抽屉 / 面板 ---------- */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:72;background:var(--bg2);
+  border-top:1px solid var(--line2);border-radius:12px 12px 0 0;
+  transform:translateY(101%);transition:transform .32s cubic-bezier(.22,.61,.36,1);
+  max-height:74vh;display:flex;flex-direction:column}
+.sheet.on{transform:none}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:8px auto 0}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 10px;border-bottom:1px solid var(--line);flex:none}
+.sh .t{font-size:11px;letter-spacing:.26em;color:var(--tx3)}
+.sh .x{width:34px;height:34px;display:grid;place-items:center;color:var(--tx3)}
+.sh .x svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
+.shb{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(10px + var(--sab))}
+
+.fsize{display:flex;align-items:center;gap:12px;padding:18px}
+.fsize .lab{font-size:11px;letter-spacing:.16em;color:var(--tx3);width:40px}
+.fsize .btn{width:50px;height:44px;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--tx2);background:var(--bg)}
+.fsize .btn:active{background:var(--bg3)}
+.fsize .btn.sw-hot{border-color:rgba(160,61,41,.55);color:var(--zhu);background:var(--zhu-s)}
+.fsize .val{flex:1;text-align:center;font-size:12px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.fsize .val b{font-size:17px;color:var(--tx);font-weight:500;margin-right:3px}
+.opt{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-top:1px solid var(--line)}
+.opt .lab{font-size:13px;letter-spacing:.08em}
+.opt .lab small{display:block;font-size:10px;color:var(--tx3);margin-top:4px;letter-spacing:.08em}
+.sw{width:46px;height:26px;border-radius:13px;background:var(--bg3);border:1px solid var(--line2);position:relative;transition:.25s}
+.sw i{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--tx3);transition:.25s}
+.sw.on{background:var(--zhu-s);border-color:rgba(160,61,41,.6)}
+.sw.on i{left:22px;background:var(--zhu)}
+
+.ditem{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);font-size:var(--t3);font-weight:600;letter-spacing:.06em;color:var(--tx2)}
+.ditem:active{background:var(--bg3)}
+.ditem.on{color:var(--zhu)}
+.ditem .c{font-size:10px;color:var(--tx3);width:26px;flex:none;font-variant-numeric:tabular-nums}
+.ditem.on .c{color:var(--zhu);opacity:.7}
+.mask{position:fixed;inset:0;z-index:71;background:var(--shade);opacity:0;pointer-events:none;transition:opacity .3s}
+.mask.on{opacity:1;pointer-events:auto}
+
+/* ---------- 搜索层 ---------- */
+.search{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column;
+  padding-top:var(--sat)}
+.search.on{display:flex}
+.slbar{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 4px;border-bottom:1px solid var(--line);flex:none;background:var(--barbg)}
+.slbar input{flex:1;height:44px;background:none;border:none;outline:none;color:var(--tx);
+  font-size:16px;letter-spacing:.05em}
+.slbar input::placeholder{color:var(--tx3);font-size:13px}
+.slres{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 16px calc(30px + var(--sab))}
+.slg{font-size:9.5px;letter-spacing:.28em;color:var(--tx3);margin:22px 0 4px}
+.sli{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sli:active{opacity:.7}
+.slt{font-size:15.5px;letter-spacing:.06em;flex:none}
+.sls{font-size:11px;color:var(--tx3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slempty{padding:64px 0;text-align:center;color:var(--tx3);font-size:12px;letter-spacing:.2em}
+
+/* 日间：顶栏/阅读栏作「深墨书眉」，让系统状态栏图标始终清晰 */
+/* 日间：书眉随主题转宣纸底，状态栏图标由原生层同步转深 */
+html[data-theme="day"] .bar{border-bottom:1px solid var(--line)}
+html[data-theme="day"] .bar .brand{color:var(--tx)}
+html[data-theme="day"] .bar .ib{color:var(--tx2)}
+html[data-theme="day"] .rbar{border-bottom:1px solid var(--line)}
+html[data-theme="day"] .rtitle{color:var(--tx)}
+html[data-theme="day"] .rbar .ib{color:var(--tx2)}
+html[data-theme="day"] .slbar{border-bottom:1px solid var(--line)}
+html[data-theme="day"] .slbar input{color:var(--tx)}
+html[data-theme="day"] .slbar .ib{color:var(--tx2)}
+html[data-theme="day"] .search{background:var(--bg)}
+
+/* ---------- 过渡动效层 ---------- */
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes selIn{from{opacity:0;transform:translateY(5px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#heroHost{position:fixed;inset:0;z-index:3;pointer-events:none}
+.pin{display:none}
+#app{position:relative}
+.pin.peek{display:block;position:absolute;left:0;width:100%;height:100vh;overflow:hidden;
+  top:calc(-1 * var(--hh,0px));background:var(--bg);z-index:2;pointer-events:none;will-change:transform}
+.pin.peek .hero{position:absolute}
+.pin.peek .ph{position:static}
+.pin.peek .rail{position:static;height:auto;max-height:none}
+.pin.peek .dmain{margin-top:0}
+.pin.on{display:block}
+#veil{position:fixed;left:0;right:0;top:calc(var(--bar) + var(--sat));bottom:calc(var(--tab) + var(--sab));
+  z-index:6;background:var(--bg);opacity:0;pointer-events:none}
+.selbar.on{animation:selIn .18s cubic-bezier(.22,.61,.36,1) both}
+
+/* 全屏覆盖层统一起伏（原 display:none 硬切） */
+.marks,.search{display:flex;opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateY(12px);transition:opacity .28s ease,transform .3s cubic-bezier(.22,.61,.36,1),visibility .28s}
+.marks.on,.search.on{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+.reader{display:none;opacity:1;visibility:visible;pointer-events:none;transform:none;transition:none}
+.reader.on{display:flex;opacity:1;visibility:visible;pointer-events:auto;transform:none}
+.sheet{pointer-events:none}
+.sheet.on{pointer-events:auto}
+
+/* 典故分组高度过渡 */
+.qgw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.22,.61,.36,1)}
+.qgw.on{grid-template-rows:1fr}
+.qgw .qgi{overflow:hidden;min-height:0}
+/* 阅读正文换篇入场 */
+.rd-in{}
+/* 段落式展开柔和入场 */
+.ps-sec.x-in .ps-e{animation:pgIn .26s ease both}
+/* 底部留白占位 */
+#tailGap{height:calc(var(--tab) + var(--sab) - 1px);pointer-events:none}
+</style>
+</head>
+<body>
+
+<header class="bar" id="bar">
+  <div class="brand">史<i>記</i></div>
+  <div class="sp"></div>
+  <button class="ib" id="btnMarks" aria-label="书签与摘录"><svg viewBox="0 0 24 24"><path d="M7 3.8h10v16.4L12 15.6 7 20.2z"/></svg></button>
+  <button class="ib" id="btnSearch" aria-label="搜索">
+    <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+  </button>
+  <button class="ib" id="btnTheme" aria-label="昼夜切换">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 3.2v1.8M12 19v1.8M3.2 12H5M19 12h1.8M5.7 5.7l1.3 1.3M17 17l1.3 1.3M18.3 5.7L17 7M7 17l-1.3 1.3"/></svg>
+  </button>
+</header>
+
+<div id="heroHost"></div>
+<main id="app">
+  <div class="pin" id="pin-ren"></div>
+  <div class="pin" id="pin-shi"></div>
+  <div class="pin" id="pin-dian"></div>
+  <div class="pin" id="pin-ti"></div>
+  <div class="pin" id="pin-ju"></div>
+</main>
+<div id="tailGap" aria-hidden="true"></div>
+<div id="veil"></div>
+
+<nav class="tabs" id="tabs">
+  <a class="tab" data-t="ren" href="#/ren">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.7"/><path d="M4.8 20.2c.4-4 3.4-5.9 7.2-5.9s6.8 1.9 7.2 5.9"/></svg><span>人物</span>
+  </a>
+  <a class="tab" data-t="shi" href="#/shi">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.2V12l3.4 2.2"/></svg><span>时代</span>
+  </a>
+  <a class="tab" data-t="dian" href="#/dian">
+    <svg viewBox="0 0 24 24"><rect x="4" y="3.6" width="16" height="16.8" rx="1.2"/><path d="M8.2 3.6v16.8"/></svg><span>原典</span>
+  </a>
+  <a class="tab" data-t="ti" href="#/ti">
+    <svg viewBox="0 0 24 24"><path d="M12 3.6 20 8l-8 4.4L4 8z"/><path d="M4 12.4 12 16.8l8-4.4"/><path d="M4 16.8 12 21.2l8-4.4"/></svg><span>专题</span>
+  </a>
+  <a class="tab" data-t="ju" href="#/ju">
+    <svg viewBox="0 0 24 24"><path d="M4 5.4h16v9.4H10.4L6.6 18.6v-3.8H4z"/></svg><span>典故</span>
+  </a>
+</nav>
+
+<!-- 阅读 -->
+<section class="reader pers" id="qs">
+  <div class="rbar">
+    <button class="ib" id="qsBack" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+    <div class="rtitle" id="qsTitle">典　故</div>
+  </div>
+  <div class="rbody" id="qsBody"><div class="rwrap" id="qsInner"></div></div>
+</section>
+
+<section class="reader pers" id="pers">
+  <div class="rbar">
+    <button class="ib" id="peBack" aria-label="返回"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+    <div class="rtitle" id="peTitle">人　物</div>
+  </div>
+  <div class="rbody" id="peBody"><div class="rwrap" id="pBody"></div></div>
+</section>
+
+<section class="reader" id="reader">
+  <div class="rbar">
+    <button class="ib" id="rdBack" aria-label="返回">
+      <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="rtitle" id="rdTitle"></div>
+    <div class="spacer"></div>
+    <div class="rprog" id="rdProg"></div>
+  </div>
+  <div class="rbody" id="rdBody"><div class="rwrap" id="rdInner"></div></div>
+  <div class="rfoot" id="rfoot">
+    <button class="rfbtn" id="rdTop" aria-label="回到顶部">
+      <svg viewBox="0 0 24 24"><path d="M12 19.5V7.2M6.4 12.4 12 6.6l5.6 5.8"/></svg>
+      <span>回顶</span>
+    </button>
+    <button class="rfbtn" id="rdToc" aria-label="篇内目录">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>目录</span>
+    </button>
+    <button class="rfbtn" id="rdMode" aria-label="阅读模式"><svg viewBox="0 0 24 24"><path d="M4.6 6.4h6.2v13.2H4.6z"/><path d="M13.2 6.4h6.2v13.2h-6.2z"/></svg><span id="rdModeT">白话</span></button>
+    <button class="rfbtn" id="rdAa" aria-label="排版">
+      <svg viewBox="0 0 24 24"><path d="M3.4 19 8.4 5.6 13.4 19M5.6 14h5.6"/><path d="M15.4 19l3.6-9 3.6 9M16.8 16h4.4"/></svg>
+      <span>排版</span>
+    </button>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="sbar">
+    <button class="ib" id="stBack" aria-label="返回">
+      <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="rtitle" id="stTitle">卷　外</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="sbody" id="stBody"><div class="rwrap" id="stInner"></div></div>
+</section>
+
+<section class="story" id="bao">
+  <div class="sbar">
+    <button class="ib" id="bsBack" aria-label="返回">
+      <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+    </button>
+    <div class="rtitle">报任安书 · 原文</div>
+    <div class="spacer"></div>
+  </div>
+  <div class="sbody" id="bsBody"><div class="rwrap"><div class="bssrc" id="bsInner"></div></div></div>
+</section>
+
+
+<!-- 面板 -->
+<div class="mask" id="mask"></div>
+<aside class="sheet" id="sheet">
+  <div class="grab"></div><div class="sh"><span class="t" id="shTitle">排 版</span>
+    <button class="x" id="shClose"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="shb" id="shBody"></div>
+</aside>
+
+<!-- 搜索 -->
+<section class="search" id="search">
+  <div class="slbar">
+    <button class="ib" id="slClose"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+    <input id="slInput" placeholder="搜篇名 · 人物 · 典故" autocomplete="off" enterkeyhint="search">
+  </div>
+  <div class="slres" id="slRes"></div>
+</section>
+
+<section class="marks" id="marks">
+  <div class="mkbar">
+    <button class="ib" id="mkBack"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+    <span class="t">书　签</span>
+  </div>
+  <div class="mkbody" id="mkBody"></div>
+</section>
+
+<div class="toast" id="toast"></div>
+<div class="selbar" id="selBar">
+  <b data-k="x">摘　录</b><i></i><b data-k="b">书　签</b><i></i><b data-k="n">笔　记</b><i></i><b data-k="c">复　制</b>
+</div>
+
+<script id="DATA" type="application/json">/*__DATA__*/</script>
+<script>
+var D = JSON.parse(document.getElementById('DATA').textContent);
+var S = {theme:'night', fs:17, fw:400, vert:false, cur:1, typeFilter:null, eraFilter:null, renQ:'', topicOpen:null, shiEra:null, juType:null, sheet:'none'};
+var TAGNAME={dt:'帝王',jx:'将相',js:'兵事',sx:'学术',zd:'制度',lg:'列国',by:'奇人'};
+var ERA={shanggu:'上古',xizhou:'西周',chunqiu:'春秋',zhanguo:'战国',qin:'秦',chuhan:'楚汉',xihan:'西汉'};
+var ERAORDER=['shanggu','xizhou','chunqiu','zhanguo','qin','chuhan','xihan'];
+var TYPES=['本纪','表','书','世家','列传'];
+
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function byNo(n){for(var i=0;i<D.juan.length;i++)if(D.juan[i].no===n)return D.juan[i];return null}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+/* 字数：表卷把年表正文一并计入 */
+function jwc(j){
+  var w=j.chars||0, b=BIAO&&BIAO[String(j.no)];
+  if(b&&b.w) w+=b.w;
+  return w>=10000 ? (w/10000).toFixed(1)+' 万字' : w+' 字';
+}
+/* 十表数据（据中华书局点校本整理）：m=g 为行列对齐表，m=f 为逐条胪列 */
+var BIAO = /*__BIAO__*/;
+/* 繁→简单字表：逐字替换、长度不变，因此命中位置可用于原文切片 */
+var SIMP = /*__SIMP__*/;
+function norm(s){
+  if(!s) return '';
+  s=String(s); var o='',c,i;
+  for(i=0;i<s.length;i++){ c=s.charAt(i); o += (SIMP[c]||c); }
+  return o;
+}
+function short(n){return String(n).replace(/第[一二三四五六七八九十百]+$/,'')}
+function chev(){return '<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'}
+function readProg(){try{return JSON.parse(localStorage.getItem('sj_prog')||'{}')}catch(e){return {}}}
+function readDone(){try{return JSON.parse(localStorage.getItem('sj_read')||'[]')}catch(e){return []}}
+function writeProg(map){try{localStorage.setItem('sj_prog',JSON.stringify(map))}catch(e){}}
+function markDone(no){var d=readDone();if(d.indexOf(no)<0){d.push(no);try{localStorage.setItem('sj_read',JSON.stringify(d))}catch(e){}}}
+
+function setTheme(t){
+  S.theme=t;
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('sj_theme',t)}catch(e){}
+}
+
+/* ================= 路由 ================= */
+function route(){
+  var h=location.hash.replace(/^#/,'');
+  var p=h.split('/').filter(Boolean);
+  var v=p[0]||'dian';
+  if(v==='juan'){
+    setTab('dian'); closeMarks();
+    var sp=(p[1]||'').split('@');
+    openJuan(parseInt(sp[0],10), sp[1]!=null?parseInt(sp[1],10):null);
+    return;
+  }
+  if(v==='marks'){ closeReader(true); closeSheet(); openMarks(); return; }
+  if(v==='person'){ closeReader(true); closeSheet(); openPerson(decodeURIComponent(p[1]||'')); return; }
+  closeMarks();
+  closeReader(true); closeSheet();
+  if(window.__panClean) window.__panClean();
+  if(window.__peekClear) window.__peekClear();
+  setTab(v);
+  if(['ren','shi','dian','ti','ju'].indexOf(v)>=0){ try{ localStorage.setItem('sj_page', v); }catch(e){} }
+  $$('.pin').forEach(function(el){ el.classList.toggle('on', el.id==='pin-'+v); });
+  var host=$('#heroHost');
+  if(host) host.style.display = (v==='dian') ? 'block' : 'none';
+  if(v==='ren') renderRen();
+  else if(v==='shi') renderShi();
+  else if(v==='ti') renderTi();
+  else if(v==='ju') renderJu();
+  else renderDian();
+  function resetSc(){
+    var sc=$('.sc'); if(sc) sc.scrollTop=0;
+    document.documentElement.scrollTop=0; document.body.scrollTop=0;
+    if(document.scrollingElement) document.scrollingElement.scrollTop=0;
+    window.scrollTo(0,0);
+  }
+  if(v!=='juan'&&v!=='marks'&&v!=='person') measurePh();
+  if(v==='dian'){ measureHero(); setTimeout(measureHero,120); }
+  else document.documentElement.style.setProperty('--hh','0px');
+  resetSc(); setTimeout(resetSc,90); setTimeout(resetSc,240); setTimeout(resetSc,460);
+  if(window.__panClean) window.__panClean();
+  var vf=$('#veil');
+  if(window.__noVeil){ /* 由切换逻辑自行清 */ }
+  else if(vf){ vf.style.transition='none'; vf.style.opacity='.44'; void vf.offsetWidth;
+    vf.style.transition='opacity .15s linear'; vf.style.opacity='0'; }
+}
+/* 量页头完整高度，供左栏吸顶与高度计算 */
+function measurePh(){
+  var ph=document.querySelector('.pin.on .ph'); if(!ph) return;
+  document.documentElement.style.setProperty('--phfull',ph.offsetHeight+'px');
+}
+/* 量书封实际高度，正文区顶部让位 */
+function measureHero(){
+  var root=document.documentElement;
+  var h=document.querySelector('#heroHost .hero');
+  if(!h){ root.style.setProperty('--hh','0px'); return; }
+  var H=h.offsetHeight;
+  if(H>0) root.style.setProperty('--hh',H+'px');
+}
+window.addEventListener('resize', function(){ setTimeout(measureHero,80); });
+
+function goJuan(no,pi){
+  var h='#/juan/'+no+(pi!=null?'@'+pi:'');
+  if(location.hash===h){ openJuan(no,pi); } else { location.hash=h; }
+}
+function setTab(v){
+  $$('.tab').forEach(function(a){a.classList.toggle('on',a.dataset.t===v)});
+}
+
+/* ================= 原典（首页） ================= */
+function renderDian(){
+  var counts={}; D.juan.forEach(function(j){counts[j.type]=(counts[j.type]||0)+1});
+  var list=D.juan.filter(function(j){return !S.typeFilter||j.type===S.typeFilter});
+  var last=null;
+  try{ var ln=parseInt(localStorage.getItem('sj_last'),10); if(ln) last=byNo(ln); }catch(e){}
+  var hero='<section class="hero">'
+        +'<div class="hbody">'
+      +'<div class="hk">白话</div>'
+      +'<div class="hbrand"><span>史</span><b>記</b></div>'
+      +'<div class="hrule"></div>'
+      +'<div class="ha">西汉 · 司马迁 著</div>'
+      +'<div class="hq">史家之绝唱，无韵之离骚</div>'
+      +'<div class="hs">—— 鲁迅《汉文学史纲要》</div>'
+    +'</div></section>';
+
+  var resume = last ? ('<a class="resume" href="#/juan/'+last.no+'">'
+      +'<span class="rs-l">续</span>'
+      +'<div class="rs-t"><div class="rs-k">接着读</div><div class="rs-n">'+esc(last.name)+'</div></div>'
+      +'<span class="rs-a">›</span></a>') : '';
+
+  var five='<div class="five">'+TYPES.map(function(t){
+      return '<button class="fv'+(S.typeFilter===t?' on':'')+'" data-type="'+t+'"><b>'+(counts[t]||0)+'</b><s>'+t+'</s></button>';
+    }).join('')+'</div>';
+
+  var prog=readProg(), done=readDone();
+  var rows=list.map(function(j){
+      var pv=prog[j.no]||0, isDone=done.indexOf(j.no)>=0;
+      var tag= isDone ? '<span class="rdone">已读</span>'
+              : (pv>0.01 ? '<span class="rpg">'+Math.round(pv*100)+'%</span>' : '');
+      var line= (isDone||pv>0.005)
+        ? '<span class="rgl" style="width:'+(isDone?100:Math.max(2,Math.round(pv*100)))+'%"></span>' : '';
+      return '<div class="row'+(isDone?' done':'')+'" data-no="'+j.no+'">'
+        +'<span class="rno">'+j.no+'</span>'
+        +'<div class="rt"><div class="rn">'+esc(j.name)+'</div>'
+        +'<div class="rs">'+j.type+' · '+jwc(j)+'</div></div>'
+        +(tag?'<div class="rmeta">'+tag+'</div>':'')
+        +line+'</div>';
+    }).join('');
+
+  var head = S.typeFilter
+    ? '<div class="sec"><h2>'+S.typeFilter+'</h2><span class="c">共 '+list.length+' 篇 · 点上方数字取消筛选</span></div>'
+    : '<div class="sec"><h2>一百三十篇</h2><span class="c">已读 '+done.length+' / '+D.juan.length+'</span></div>';
+
+  var host=$('#heroHost');
+  if(host && !host.querySelector('.hero')) host.innerHTML = hero;
+  var pin=$('#pin-dian');
+  if(!pin.querySelector('.dmain')) pin.innerHTML = '<div class="dmain"></div>';
+  $('#pin-dian .dmain').innerHTML = resume + five + head + '<div class="rows">'+rows+'</div>';
+  measureHero();
+  var _hy=$('#heroHost .hero');
+  if(_hy && !_hy.__st){ _hy.__st=1; _hy.onclick=openStory; }
+
+  $$('.fv').forEach(function(el){el.onclick=function(){ S.typeFilter=(S.typeFilter===el.dataset.type)?null:el.dataset.type; renderDian(); }});
+  $$('.row').forEach(function(el){el.onclick=function(){ location.hash='#/juan/'+el.dataset.no; }});
+}
+
+/* ================= 阅读 ================= */
+function openJuan(no,pi){
+  var j=byNo(no); if(!j){location.hash='#/dian'; return}
+  if(!S.mode) S.mode='bai';
+  S.cur=no;
+  try{localStorage.setItem('sj_last',String(no))}catch(e){}
+  var rd=$('#reader'); rd.classList.add('on');
+  $('#rdTitle').textContent=j.vol+'　'+j.name;
+  $('#rdMode').dataset.m=S.mode;
+  var mnames={bai:'白话',yuan:'原文',dui:'对照'};
+  var mEl=$('#rdModeT'); if(mEl) mEl.textContent=mnames[S.mode]||'白话';
+  var prev=byNo(no-1), next=byNo(no+1);
+  var hasY = j.p && j.p.length;
+  var head='<div class="rh"><div class="v">'+j.vol+'</div><div class="n">'+esc(short(j.name))+'</div>'
+    +'<div class="m"><span>'+j.type+'</span><span>第 '+j.no+' / 130 篇</span><span>约 '+jwc(j)+'</span>'
+    +(hasY?'<span>原 '+(j.p.reduce(function(a,b){return a+b.length},0)>=10000?(j.p.reduce(function(a,b){return a+b.length},0)/10000).toFixed(1)+' 万字':'')+'</span>':'')
+    +'</div></div>';
+
+  var dao = j.d ? ('<div class="dao" id="daoBox"><div class="dao-h"><i></i>题　解</div>'
+      +'<div class="dao-t clamp" id="daoT">'+esc(j.d)+'</div>'
+      +'<div class="dao-m" id="daoM">展　开</div></div>') : '';
+
+  var MODE={bai:'白话',yuan:'原文',dui:'对照'};
+  var cont = next ? ('<div class="nx" data-go="'+(no+1)+'"><div class="nx-d">本篇读完</div>'
+      +'<div class="nx-t">续　读〈'+esc(short(next.name))+'〉</div></div>') : '';
+  var foot='<div class="pg">'
+    +(prev?'<div class="pgb" data-go="'+(no-1)+'"><div class="d">← 前一篇</div><div class="n">'+esc(short(prev.name))+'</div></div>':'<div class="pgb empty"></div>')
+    +(next?'<div class="pgb r" data-go="'+(no+1)+'"><div class="d">后一篇 →</div><div class="n">'+esc(short(next.name))+'</div></div>':'<div class="pgb empty"></div>')
+    +'</div>';
+
+  document.documentElement.style.setProperty('--rfs', S.fs+'px');
+  var body=$('#rdBody'), inner=$('#rdInner');
+  var R = bodyHTML(j);
+  S.pcnt = R.n;
+
+  if(S.vert){
+    body.classList.add('vert');
+    inner.className='vwrap';
+    inner.innerHTML=head+dao+'<div class="tx'+(S.mode==='yuan'?' yuan':'')+'" style="font-size:'+S.fs+'px">'+R.h+'</div>';
+  }else{
+    body.classList.remove('vert');
+    inner.className='rwrap';
+    inner.innerHTML=head+dao+'<div class="tx'+(S.mode==='yuan'?' yuan':'')+'" style="font-size:'+S.fs+'px">'+R.h+'</div>'+cont+biaoHTML(no)+foot;
+  }
+  inner.classList.remove('rd-in'); void inner.offsetWidth; inner.classList.add('rd-in');
+  // 导读展开
+  var dm=$('#daoM');
+  if(dm){ dm.onclick=function(){
+    var t=$('#daoT'); var on=t.classList.toggle('clamp');
+    dm.textContent = on ? '展　开' : '收　起';
+  };}
+
+  S.enterAt=Date.now();
+  var saved=readProg()[no]||0;
+  S.maxP=saved;
+  if(S.vert){
+    requestAnimationFrame(function(){
+      var rw=body.scrollWidth-body.clientWidth;
+      body.scrollLeft = saved>0.02 ? Math.max(0,rw*(1-saved)) : rw;
+      tickProg();
+    });
+  }else{
+    body.scrollTop=0;
+    if(pi!=null){
+      setTimeout(function(){
+        var el=inner.querySelector('.tx p[data-pi="'+pi+'"]');
+        if(el){
+          body.scrollTop = Math.max(0, el.offsetTop - 84);
+          el.classList.add('hlit');
+          setTimeout(function(){ el.classList.remove('hlit'); },2400);
+          tickProg();
+        }
+      },90);
+    }else if(saved>0.02){
+      var applyProg=function(){
+        var rh=body.scrollHeight-body.clientHeight;
+        if(rh>0) body.scrollTop=Math.round(rh*saved);
+      };
+      applyProg(); requestAnimationFrame(applyProg); setTimeout(applyProg,140);
+    }
+    tickProg();
+  }
+  body.onscroll=tickProg;
+  bindParas();
+  bindReaderGestures();
+  $$('#reader .pgb[data-go]').forEach(function(el){el.onclick=function(){ goJuan(parseInt(el.dataset.go,10),null); }});
+  $$('#reader .nx[data-go]').forEach(function(el){el.onclick=function(){ goJuan(parseInt(el.dataset.go,10),null); }});
+}
+
+/* 十表渲染：m=g 行列对齐网格（首栏固定可横滑），m=f 逐条胪列 */
+function biaoHTML(no){
+  var b=BIAO&&BIAO[String(no)]; if(!b||!b.r||!b.r.length) return '';
+  var n=b.r.length,i,r,h,row,v;
+  if(b.m==='g'){
+    var cs=b.c||[];
+    h='<div class="bsec"><div class="bhd"><span class="bk">表</span><span class="bn">'+esc(b.t)+'</span><span class="bc2">共 '+n+' 行 · 左右滑动 ›</span></div>';
+    h+='<div class="bsw"><table class="bt"><thead><tr>';
+    for(i=0;i<cs.length;i++) h+='<th>'+(cs[i]?esc(cs[i]):'·')+'</th>';
+    h+='</tr></thead><tbody>';
+    for(r=0;r<n;r++){
+      row=b.r[r]||[]; h+='<tr>';
+      for(i=0;i<cs.length;i++){
+        v=row[i]||'';
+        h+='<td'+(v?'':' class="e"')+'>'+(v?esc(v):'·')+'</td>';
+      }
+      h+='</tr>';
+    }
+    h+='</tbody></table></div><div class="bsub">表内为底本原文 · 左右滑动看其余各栏，首栏固定</div></div>';
+    return h;
+  }
+  h='<div class="bsec"><div class="bhd"><span class="bk">表</span><span class="bn">'+esc(b.t)+'</span><span class="bc2">共 '+n+' 条</span></div>'+(b.hd?'<div class="bsub">栏序：'+esc(b.hd)+'</div>':'')+'<ul class="bl">';
+  for(r=0;r<n;r++){
+    var cs=(b.r[r]||[]).filter(function(x){return x&&x!=='';});
+    if(!cs.length) continue;
+    var by='',body;
+    if(cs[0]==='公元前'){ by='公元前'; body=cs.slice(1); }
+    else { by=cs[0]; body=cs.slice(1); }
+    if(!body.length){ body=[by]; by=''; }
+    body=body.filter(function(x){return !/^[一二三四五六七八九十百廿卅〇]+$/.test(x);});
+    if(!body.length) continue;
+    h+='<li><span class="by">'+esc(by)+'</span><span class="bx">'+body.map(function(x){return esc(x);}).join('<i>·</i>')+'</span></li>';
+  }
+  h+='</ul><div class="bsub">表内为底本原文 · 按年月逐条胪列</div></div>';
+  return h;
+}
+
+/* 按阅读模式产段 */
+function bodyHTML(j){
+  var i;
+  if(S.mode==='yuan'){
+    if(!j.p||!j.p.length) return {h:'<div class="mkempty">此篇原文未收</div>', n:0};
+    var tip = j.tbl ? '<div class="yth">此篇为表：上为太史公序文，序文之后附列全表。</div>' : '';
+    return {h:tip+j.p.map(function(x,ix){return '<p data-pi="'+ix+'">'+esc(x)+'</p>'}).join(''), n:j.p.length};
+  }
+  if(S.mode==='dui' && j.tbl) S.mode='bai';
+  if(S.mode==='dui' && j.p && j.p.length){
+    var b=j.paras, y=j.p, tb=0, yb=0;
+    for(i=0;i<b.length;i++) tb+=b[i].length;
+    for(i=0;i<y.length;i++) yb+=y[i].length;
+    var grp=[], bstart=[], bacc=0;
+    for(i=0;i<b.length;i++){ bstart.push(bacc/tb); bacc+=b[i].length; }
+    var yacc=0;
+    for(i=0;i<y.length;i++){
+      var mid=(yacc+y[i].length/2)/yb;
+      yacc+=y[i].length;
+      var k=0; while(k+1<b.length && mid>=bstart[k+1]) k++;
+      (grp[k]=grp[k]||[]).push(y[i]);
+    }
+    var h='';
+    for(i=0;i<b.length;i++){
+      if(grp[i]&&grp[i].length) h+='<div class="yd">'+grp[i].map(esc).join('')+'</div>';
+      h+='<p data-pi="'+i+'">'+esc(b[i])+'</p>';
+    }
+    return {h:h, n:b.length};
+  }
+  return {h:j.paras.map(function(x,ix){return '<p data-pi="'+ix+'">'+esc(x)+'</p>'}).join(''), n:j.paras.length};
+}
+
+/* 正文：短按空白处切全屏；长按交给系统选字，划词后由气条决定收不收 */
+function bindParas(){
+  $$('#rdInner .tx p').forEach(function(el){
+    el.oncontextmenu=function(e){ e.preventDefault(); };   // 抑制长按菜单，选区仍由系统给出
+  });
+  paintMarks();
+}
+function bindReaderGestures(){
+  var b=$('#rdBody'); if(!b||b.__gb) return; b.__gb=1;
+  var t0=0,x0=0,y0=0,moved=false;
+  b.addEventListener('touchstart',function(e){
+    t0=Date.now(); moved=false;
+    if(e.touches&&e.touches[0]){ x0=e.touches[0].clientX; y0=e.touches[0].clientY; }
+  },{passive:true});
+  b.addEventListener('touchmove',function(e){
+    if(!e.touches||!e.touches[0]) return;
+    if(Math.abs(e.touches[0].clientX-x0)>10||Math.abs(e.touches[0].clientY-y0)>10) moved=true;
+  },{passive:true});
+  b.addEventListener('touchend',function(e){
+    var tg=e.target;
+    if(tg&&tg.closest&&tg.closest('.pg,.pnav,.fab,button,a')) return;   // 按钮区自带动作
+    var s=window.getSelection();
+    var sb=$('#selBar');
+    if(s&&s.rangeCount&&!s.isCollapsed){
+      if(sb&&sb.classList.contains('on')) return;          // 正在划词，等气条
+      clearSel();                                          // 陈旧选区，清掉照常切
+    }
+    if(moved || Date.now()-t0>260) return;               // 滚动 / 长按
+    if(S.sheet && S.sheet!=='none') return;
+    toggleFs();
+  });
+}
+function toggleFs(){
+  var rd=$('#reader'); if(!rd) return;
+  var on=rd.classList.toggle('fs');
+  var b=$('#rdBody');
+  if(on){
+    var sat=(getComputedStyle(document.documentElement).getPropertyValue('--sat')||'0px').trim();
+    document.documentElement.style.setProperty('--satfs', sat);
+    /* 已经滚下去时：取消顶部裁剪，书眉压着的字原样露出，位置一分不动
+       还在篇首时：取消裁剪会露出排版留白，于是同时把篇首占位收掉并补偿滚动 */
+    var satN=parseInt(sat,10)||0, clipH=70+satN, st=b?b.scrollTop:0, d=clipH-18;
+    if(b && !S.vert && st < d){
+      rd.classList.add('fs-top'); S.fsTopComp=d;
+      b.scrollTop=Math.max(0, st-d);
+    }else{ rd.classList.remove('fs-top'); S.fsTopComp=0; }
+  }else{
+    rd.classList.remove('fs-top');
+    if(S.fsTopComp && b) b.scrollTop=b.scrollTop+S.fsTopComp;
+    S.fsTopComp=0;
+  }
+  S.immer=on;
+  try{ if(window.Android&&Android.setImmersive) Android.setImmersive(on) }catch(e){}
+  hideSel();
+}
+function exitFs(){
+  var rd=$('#reader'); if(!rd||!S.immer) return;
+  rd.classList.remove('fs'); S.immer=false;
+  try{ if(window.Android&&Android.setImmersive) Android.setImmersive(false) }catch(e){}
+}
+/* 划词气泡 */
+var _selT=null, SEL={text:'',pi:null};
+function selPara(node){
+  var el=node&&(node.nodeType===3?node.parentNode:node);
+  while(el&&el!==document.body){
+    if(el.dataset&&el.dataset.pi!=null){
+      var up=el; while(up&&!(up.classList&&up.classList.contains('tx'))) up=up.parentNode;
+      if(up) return el;
+    }
+    el=el.parentNode;
+  }
+  return null;
+}
+function showSel(rect){
+  var el=$('#selBar'); if(!el) return;
+  el.classList.add('on');
+  var w=el.offsetWidth||250, h=el.offsetHeight||42;
+  var sat=parseInt((getComputedStyle(document.documentElement).getPropertyValue('--sat')||'0').replace('px',''),10)||0;
+  var left=Math.max(6,Math.min(window.innerWidth-w-6, rect.left+rect.width/2-w/2));
+  var top=rect.top-h-12;
+  if(top<sat+6) top=Math.min(window.innerHeight-h-8, rect.bottom+12);
+  top=Math.max(sat+4, Math.min(window.innerHeight-h-8, top));
+  el.style.left=Math.round(left)+'px'; el.style.top=Math.round(Math.max(sat+4,top))+'px';
+}
+function hideSel(){ var e=$('#selBar'); if(e) e.classList.remove('on') }
+function clearSel(){ try{ window.getSelection().removeAllRanges() }catch(e){} }
+document.addEventListener('selectionchange',function(){
+  clearTimeout(_selT);
+  _selT=setTimeout(function(){
+    var rd=$('#reader');
+    if(!rd||!rd.classList.contains('on')){ hideSel(); return }
+    var s=window.getSelection();
+    if(!s||!s.rangeCount||s.isCollapsed){ hideSel(); return }
+    var t=String(s.text||s).trim();
+    if(!t){ hideSel(); return }
+    var r=s.getRangeAt(0), p=selPara(r.startContainer);
+    if(!p){ hideSel(); return }
+    SEL.text=t.slice(0,600); SEL.pi=parseInt(p.dataset.pi,10);
+    showSel(r.getBoundingClientRect());
+  },240);
+});
+(function(){ $('#selBar') && $$('#selBar b').forEach(function(bn){
+  bn.onclick=function(){
+    var k=bn.dataset.k, pi=SEL.pi;
+    if(!SEL.text){ hideSel(); return }
+    if(k==='c'){ copyText(SEL.text); }
+    else if(k==='x'||k==='b'){ doMark(k,SEL.text,'',pi); }
+    else { clearSel(); hideSel(); S.segPi=pi; openSheet('seg'); return }
+    clearSel(); hideSel();
+  };
+}); })();
+function paintMarks(){
+  var mk=readMark(); var cur=S.cur;
+  $$('#rdInner .tx p').forEach(function(el){ el.classList.remove('mk'); });
+  mk.forEach(function(m){
+    if(m.no!==cur || m.pi==null) return;
+    var el=$('#rdInner .tx p[data-pi="'+m.pi+'"]');
+    if(el) el.classList.add('mk');
+  });
+}
+function segText(pi){
+  var el=$('#rdInner .tx p[data-pi="'+pi+'"]');
+  return el ? el.textContent : '';
+}
+function openSeg(pi){
+  if(pi==null || isNaN(pi)) return;
+  S.segPi=pi;
+  openSheet('seg');
+}
+
+var _pT=null;
+function persistProg(p){
+  if(!S.cur) return;
+  if(Date.now()-(S.enterAt||0)<900) return;
+  clearTimeout(_pT);
+  _pT=setTimeout(function(){
+    if(p<=0.01) return;
+    var no=S.cur, pr=readProg(), prev=pr[no]||0;
+    pr[no]=Math.round(Math.max(prev,p)*1000)/1000;
+    writeProg(pr);
+    if(p>=0.92) markDone(no);
+  },420);
+}
+function curRatio(){
+  var b=$('#rdBody'); if(!b) return 0;
+  if(S.vert){
+    var rw=b.scrollWidth-b.clientWidth;
+    return rw>0 ? Math.min(1,Math.max(0,(rw-b.scrollLeft)/rw)) : 0;
+  }
+  var rh=b.scrollHeight-b.clientHeight;
+  return rh>0 ? Math.min(1,Math.max(0,b.scrollTop/rh)) : 0;
+}
+function flushProg(){
+  if(!S.cur) return;
+  var p=curRatio();
+  if(p<=0.01) p=S.maxP||0;
+  if(p<=0.01) return;
+  var pr=readProg(), prev=pr[S.cur]||0;
+  pr[S.cur]=Math.round(Math.max(prev,p)*1000)/1000;
+  writeProg(pr);
+  if(p>=0.92) markDone(S.cur);
+}
+
+function tickProg(){
+  var b=$('#rdBody'), bar=$('#rdProg');
+  if(!b||!bar) return;
+  var p;
+  if(S.vert){
+    var rw=b.scrollWidth-b.clientWidth;
+    p = rw>0 ? Math.min(1,Math.max(0,(b.scrollWidth-b.clientWidth-b.scrollLeft)/rw)) : 0;
+    bar.style.width=(p*100).toFixed(1)+'%';
+  }else{
+    var rh=b.scrollHeight-b.clientHeight;
+    p = rh>0 ? Math.min(1,b.scrollTop/rh) : 0;
+    bar.style.width=(p*100).toFixed(1)+'%';
+  }
+  if(p>(S.maxP||0)) S.maxP=p;
+  persistProg(p);
+  updatePnav();
+}
+
+function curTabId(){ var p=document.querySelector('.pin.on'); return p ? p.id.slice(4) : 'dian'; }
+function closeReader(silent){
+  flushProg();
+  var r=$('#reader');
+  if(!r.classList.contains('on')) return;
+  exitFs();
+  r.classList.remove('on');
+  $('#rdBody').onscroll=null;
+  closeSheet();
+  if(!silent) location.hash='#/'+curTabId();
+}
+
+/* ================= 面板 ================= */
+function openSheet(kind){
+  S.sheet=kind;
+  var body=$('#shBody'), title=$('#shTitle');
+  if(kind==='toc'){
+    title.textContent='目　录';
+    var j=byNo(S.cur); if(!j) return;
+    var same=D.juan.filter(function(x){return x.type===j.type});
+    body.innerHTML=same.map(function(x){
+      return '<div class="ditem'+(x.no===S.cur?' on':'')+'" data-no="'+x.no+'"><span class="c">'+x.no+'</span><span>'+esc(short(x.name))+'</span></div>';
+    }).join('');
+    $$('#shBody .ditem').forEach(function(el){
+      el.onclick=function(){ closeSheet(); goJuan(parseInt(el.dataset.no,10),null); };
+    });
+    var curEl=$('#shBody .ditem.on');
+    if(curEl) setTimeout(function(){ $('#shBody').scrollTop=Math.max(0,curEl.offsetTop-120); },60);
+  }
+  else if(kind==='para'){
+    title.textContent='篇　内';
+    var ps=$$('#rdInner .tx p'); var cur=S.pidx||0;
+    body.innerHTML = ps.length ? ('<div class="pph" style="font-size:10px;letter-spacing:.24em;color:var(--tx3);padding:4px 2px 12px">共 '+ps.length+' 段 · 点击跳转</div>'
+      + ps.map(function(el,i){
+          var t=el.textContent.replace(/^\/\s*/,'');
+          return '<div class="pit'+(i===cur?' on':'')+'" data-pi="'+i+'"><span class="pit-c">'+(i+1)+'</span>'
+            +'<span class="pit-t">'+esc(t.slice(0,22))+(t.length>22?'…':'')+'</span></div>';
+        }).join(''))
+      : '<div class="mkempty">此模式无段落</div>';
+    $$('#shBody .pit').forEach(function(el){
+      el.onclick=function(){ closeSheet(); jumpPara(parseInt(el.dataset.pi,10)); };
+    });
+    var onEl=$('#shBody .pit.on');
+    if(onEl) setTimeout(function(){ $('#shBody').scrollTop=Math.max(0,onEl.offsetTop-100); },60);
+  }
+  else if(kind==='seg'){
+    title.textContent='这　一　段';
+    var txt=segText(S.segPi);
+    var has=readMark().some(function(m){return m.no===S.cur&&m.pi===S.segPi});
+    body.innerHTML='<div class="shpad"><div class="segq">'+esc(txt.slice(0,120))+(txt.length>120?'…':'')+'</div>'
+      +'<div class="bk-r"><button class="bk-b'+(has?' zhu':'')+'" id="sgX">'+'摘　录'+'</button>'
+      +'<button class="bk-b" id="sgB">标为书签</button></div>'
+      +'<textarea class="bkarea" id="sgN" placeholder="写一句笔记（可留空）"></textarea>'
+      +'<div class="bk-r"><button class="bk-b" id="sgCopy">复　制</button>'
+      +'<button class="bk-b zhu" id="sgSave">存为笔记</button></div></div>';
+    $('#sgX').onclick=function(){ doMark('x',txt); closeSheet(); };
+    $('#sgB').onclick=function(){ doMark('b',txt); closeSheet(); };
+    $('#sgCopy').onclick=function(){ copyText(txt); };
+    $('#sgSave').onclick=function(){ doMark('n',txt, $('#sgN').value.trim()); closeSheet(); };
+  }
+  else{
+    title.textContent='排　版';
+    var MODE={bai:'白话',yuan:'原文',dui:'对照'};
+    body.innerHTML='<div class="fsize"><span class="lab">字号</span>'
+      +'<button class="btn" id="fsDown">A−</button>'
+      +'<span class="val"><b id="fsVal">'+S.fs+'</b>px</span>'
+      +'<button class="btn" id="fsUp">A＋</button></div>'
+      +'<div class="fsize"><span class="lab">字重</span>'
+      +'<button class="btn'+(S.fw===285?' sw-hot':'')+'" data-fw="285" style="flex:1;width:auto;font-weight:285">细</button>'
+      +'<button class="btn'+(S.fw===300?' sw-hot':'')+'" data-fw="300" style="flex:1;width:auto;font-weight:300">常</button>'
+      +'<button class="btn'+(S.fw===400?' sw-hot':'')+'" data-fw="400" style="flex:1;width:auto;font-weight:400">粗</button></div>'
+      +'<div class="opt"><div class="lab">竖排阅读<small>仿古籍行款，左右滑动读</small></div>'
+      +'<button class="sw'+(S.vert?' on':'')+'" id="swVert"><i></i></button></div>'
+      +'<div class="opt"><div class="lab">昼夜<small>玄墨 / 宣纸</small></div>'
+      +'<button class="sw'+(S.theme==='day'?' on':'')+'" id="swTheme"><i></i></button></div>';
+    $('#fsDown').onclick=function(){ S.fs=Math.max(14,S.fs-1); $('#fsVal').textContent=S.fs; try{localStorage.setItem('sj_fs',S.fs)}catch(e){} openJuan(S.cur,S.pidx); };
+    $('#fsUp').onclick=function(){ S.fs=Math.min(24,S.fs+1); $('#fsVal').textContent=S.fs; try{localStorage.setItem('sj_fs',S.fs)}catch(e){} openJuan(S.cur,S.pidx); };
+    $$('#shBody [data-fw]').forEach(function(el){
+      el.onclick=function(){
+        S.fw=parseInt(el.dataset.fw,10);
+        try{ localStorage.setItem('sj_fw',S.fw) }catch(e){}
+        document.documentElement.style.setProperty('--rw',S.fw);
+        document.documentElement.setAttribute('data-fw',S.fw);
+        $$('#shBody [data-fw]').forEach(function(x){ x.classList.toggle('sw-hot',parseInt(x.dataset.fw,10)===S.fw) });
+      };
+    });
+    $('#swVert').onclick=function(){ S.vert=!S.vert; this.classList.toggle('on',S.vert); openJuan(S.cur,S.pidx); };
+    $('#swTheme').onclick=function(){ setTheme(S.theme==='night'?'day':'night'); this.classList.toggle('on',S.theme==='day'); };
+    $$('#shBody [data-mode]').forEach(function(el){
+      el.onclick=function(){ switchMode(el.dataset.mode); };
+    });
+  }
+  $('#sheet').classList.add('on'); $('#mask').classList.add('on');
+}
+function jumpPara(pi){
+  var b=$('#rdBody'), el=$('#rdInner .tx p[data-pi="'+pi+'"]');
+  if(!el) return;
+  if(S.vert){ b.scrollLeft=Math.max(0,(el.offsetLeft||0)-30); }
+  else { b.scrollTop=Math.max(0, el.offsetTop-84); }
+  el.classList.add('hlit'); setTimeout(function(){el.classList.remove('hlit')},2200);
+  updatePnav();
+}
+function closeSheet(){
+  S.sheet='none';
+  $('#sheet').classList.remove('on'); $('#mask').classList.remove('on');
+}
+
+/* ================= 书签 · 摘录 · 备份 ================= */
+function readMark(){ try{ return JSON.parse(localStorage.getItem('sj_mark')||'[]') }catch(e){ return [] } }
+function writeMark(a){ try{ localStorage.setItem('sj_mark',JSON.stringify(a)) }catch(e){} }
+var _toT=null;
+function toast(m){
+  var el=$('#toast'); if(!el) return;
+  el.textContent=m; el.classList.add('on');
+  clearTimeout(_toT); _toT=setTimeout(function(){ el.classList.remove('on') },1700);
+}
+function copyText(t){
+  try{ if(window.Android&&window.Android.copyText){ Android.copyText(t); toast('已复制'); return } }catch(e){}
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t); toast('已复制'); return } }catch(e){}
+  var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); toast('已复制') }catch(e){ toast('复制失败') }
+  document.body.removeChild(ta);
+}
+function doMark(kind,text,note,pi){
+  var mk=readMark(), i=-1;
+  var P=(pi==null?S.segPi:pi);
+  for(var k=0;k<mk.length;k++) if(mk[k].no===S.cur&&mk[k].pi===P){ i=k; break }
+  var o={no:S.cur,pi:P,kind:kind,t:String(text||'').slice(0,320),note:note||'',ts:Date.now()};
+  if(!o.t) o.t='（书签）';
+  if(i>=0) mk[i]=o; else mk.unshift(o);
+  if(mk.length>600) mk.length=600;
+  writeMark(mk); paintMarks();
+  toast(kind==='b'?'已标书签':(kind==='n'?'已存笔记':'已摘录'));
+}
+function fmtDate(ts){
+  var d=new Date(ts||Date.now());
+  function p2(n){return (n<10?'0':'')+n}
+  return (d.getMonth()+1)+'.'+p2(d.getDate())+' '+p2(d.getHours())+':'+p2(d.getMinutes());
+}
+
+/* 阅读模式轮换 */
+function switchMode(m){
+  var j=byNo(S.cur);
+  if(m==='yuan'&&(!j||!j.p||!j.p.length)){ toast('此篇原文未收'); return }
+  S.mode=m; try{localStorage.setItem('sj_mode',m)}catch(e){}
+  openJuan(S.cur,null);
+  var names={bai:'白话',yuan:'原文',dui:'文白对照'};
+  toast('阅读模式：'+names[m]);
+}
+
+/* 段位 pill */
+function updatePnav(){
+  var b=$('#rdBody'); if(!b) return;
+  if(S.vert){ S.pidx=0; return }
+  var ps=$$('#rdInner .tx p');
+  if(!ps.length){ S.pidx=0; return }
+  var top=b.scrollTop+96, idx=0;
+  for(var i=0;i<ps.length;i++){ if(ps[i].offsetTop<=top) idx=i; else break }
+  S.pidx=idx;
+}
+
+/* 书签页 */
+function openMarks(){
+  renderMarks();
+  $('#marks').classList.add('on');
+  $('#mkBody').scrollTop=0;
+}
+function closeMarks(){ $('#marks').classList.remove('on') }
+function renderMarks(){
+  var mk=readMark();
+  var done=readDone(), prog=readProg();
+  var tag='';
+  function row(m){
+    var i=mk.indexOf(m), j=byNo(m.no);
+    var kd = m.kind==='b' ? '书　签' : (m.kind==='n' ? '笔　记' : '摘　录');
+    return '<div class="mki" data-i="'+i+'"><div class="mki-t">'+esc(m.t)+'</div>'
+      +'<div class="mki-m"><span>'+kd+'</span><span>'+esc(short(j.name))+'　段'+((m.pi||0)+1)+'</span><span>'+fmtDate(m.ts)+'</span></div>'
+      +'<button class="mki-d" data-del="'+i+'">删</button></div>';
+  }
+  var h='';
+  h+='<div class="mksec"><span>已读进度</span><span>'+done.length+' / '+D.juan.length+'　篇</span></div>';
+  h+='<div class="mksec"><span>书签 · 摘录 · 笔记</span><span>'+mk.length+'</span></div>';
+  h+= mk.length ? mk.map(row).join('') : '<div class="mkempty">尚无书签<br>选中文字后点「书签」即可添加</div>';
+  h+='<div class="bk"><div class="bk-h">备　份</div>'
+    +'<div class="bk-t">进度、已读、书签与摘录只存在本机。<br>换机或重装前导出一次，可原样恢复。</div>'
+    +'<div class="bk-r"><button class="bk-b" id="bkExport">导　出</button>'
+    +'<button class="bk-b" id="bkImport">恢　复</button></div>'
+    +'<textarea class="bkarea" id="bkArea" placeholder="备份文本可写入此处，也可在此粘贴后点恢复"></textarea></div>';
+  $('#mkBody').innerHTML=h;
+
+  $$('#mkBody .mki').forEach(function(el){
+    el.onclick=function(e){
+      if(e.target.dataset.del!=null){
+        var arr=readMark(); arr.splice(parseInt(e.target.dataset.del,10),1); writeMark(arr);
+        renderMarks(); paintMarks(); toast('已删除'); return;
+      }
+      var m=readMark()[parseInt(el.dataset.i,10)];
+      if(m){ closeMarks(); goJuan(m.no, m.pi); }
+    };
+  });
+  $('#bkExport').onclick=exportBackup;
+  $('#bkImport').onclick=importBackup;
+}
+function exportBackup(){
+  var o={v:1,t:Date.now(),prog:readProg(),read:readDone(),mark:readMark(),last:localStorage.getItem('sj_last')};
+  var txt=JSON.stringify(o);
+  var area=$('#bkArea'); if(area) area.value=txt;
+  try{ if(window.Android&&window.Android.exportData){
+    var path=window.Android.exportData(txt);
+    toast('已存至 '+path); return;
+  } }catch(e){}
+  toast('已生成，可长按文本框复制');
+}
+function importBackup(){
+  var txt=$('#bkArea')?$('#bkArea').value.trim():'';
+  try{ if(window.Android&&window.Android.importData){
+    var t2=window.Android.importData(); if(t2 && t2.length>10) txt=t2;
+  } }catch(e){}
+  if(!txt){ toast('未找到备份'); return }
+  try{ applyBackup(JSON.parse(txt)) }catch(e){ toast('备份格式不对') }
+}
+function applyBackup(o){
+  if(o.prog) writeProg(o.prog);
+  if(o.read) try{ localStorage.setItem('sj_read',JSON.stringify(o.read)) }catch(e){}
+  if(o.mark) writeMark(o.mark);
+  if(o.last) try{ localStorage.setItem('sj_last',String(o.last)) }catch(e){}
+  S.maxP=0; renderMarks(); toast('已恢复');
+}
+
+/* 人物详情 */
+var PALIAS={
+  '黄帝':['轩辕'],'商汤':['成汤','天乙'],'纣王':['帝辛','商纣'],'周文王':['文王','西伯昌'],
+  '周武王':['武王','姬发'],'周公旦':['周公'],'齐桓公':['桓公','公子小白'],'晋文公':['重耳'],
+  '秦穆公':['缪公','穆公'],'吴王阖闾':['阖闾','阖庐'],'越王勾践':['句践','勾践'],
+  '孔子':['仲尼'],'老子':['李耳','老聃'],'孙武':['孙子'],'商鞅':['卫鞅','商君'],
+  '孟尝君':['田文'],'平原君':['赵胜'],'信陵君':['魏无忌','公子无忌'],'春申君':['黄歇'],
+  '白起':['武安君'],'秦始皇':['秦王政','始皇','嬴政'],'陈胜':['陈涉'],'项羽':['项王','项籍'],
+  '刘邦':['沛公','汉王'],'吕后':['吕雉','高后'],'汉文帝':['文帝','孝文'],'汉景帝':['景帝','孝景'],
+  '汉武帝':['武帝','孝武'],'李广':['飞将军'],'霍去病':['骠骑将军','霍嫖姚'],'张骞':['博望侯'],
+  '司马相如':['长卿'],'司马迁':['太史公','子长'],'扁鹊':['秦越人'],'董仲舒':['董子'],
+  '淮南王刘安':['刘安'],'荆轲':['荆卿'],'伍子胥':['伍员','子胥'],'范蠡':['陶朱公','少伯']
+};
+
+function openPerson(name){
+  var p=D.persons.filter(function(x){return x.n===name})[0];
+  if(!p){ toast('未见其人'); return; }
+
+  /* 检索词：正名 + 字（两字以上）+ 常用别称 */
+  var keys=[p.n];
+  if(p.z && p.z!=='—' && p.z.length>=2) keys.push(p.z);
+  (PALIAS[p.n]||[]).forEach(function(k){ keys.push(k); });
+  var nk=keys.map(norm).filter(function(k){return k;});
+
+  var hits={}, order=[];
+  function add(no,pi){ var k=no+'_'+pi; if(hits[k]) return; hits[k]={no:no,pi:pi}; order.push(k); }
+  /* 一、书目已有事迹 */
+  var isS={};
+  (p.s||[]).forEach(function(sp){ isS[sp.no+'_'+sp.pi]=1; add(sp.no, sp.pi); });
+  /* 二、全库检索（每段命中任一检索词即收） */
+  var CAP=260, n0=order.length;
+  for(var a=0;a<D.juan.length && order.length<CAP;a++){
+    var j=D.juan[a];
+    var np=j._np||(j._np=(j.paras||[]).map(norm));
+    for(var b=0;b<np.length && order.length<CAP;b++){
+      var t=np[b], hit=false;
+      for(var c=0;c<nk.length;c++){ if(t.indexOf(nk[c])>=0){ hit=true; break; } }
+      if(hit) add(j.no,b);
+    }
+  }
+  var out=order.map(function(k){return hits[k];});
+  out.sort(function(x,y){ return x.no-y.no || x.pi-y.pi; });
+
+  var byJ={};
+  out.forEach(function(sp){ (byJ[sp.no]=byJ[sp.no]||[]).push(sp.pi); });
+  var nos=Object.keys(byJ).map(Number).sort(function(x,y){return x-y;});
+  var mainNo = (p.j&&p.j.length)? p.j[0] : nos[0];
+
+  var h='<div class="pp-hero">'
+    +'<div class="pp-name">'+esc(p.n)+'</div>'
+    +'<div class="pp-meta">'+(p.z&&p.z!=='—'?'字 '+esc(p.z)+'　·　':'')+ERA[p.e]+'　·　'+esc(p.r)+'</div>'
+    +(p.b?'<div class="pp-bio">'+esc(p.b)+'</div>':'')
+    +'<div class="pp-stat">见于 '+nos.length+' 篇　共 '+out.length+' 处记载'+(order.length>=CAP?'（已达上限，仅示前 '+CAP+' 处）':'')+'</div>'
+    +'<div class="pp-jchips">'+nos.slice(0,8).map(function(no){
+        var j=byNo(no);
+        return j?'<span class="pp-jchip" data-j="'+no+'">'+esc(short(j.name))+'</span>':'';
+      }).join('')+(nos.length>8?'<span class="pp-jchip" style="opacity:.6">＋'+(nos.length-8)+' 篇</span>':'')+'</div>'
+    +'</div>';
+
+  nos.forEach(function(no){
+    var j=byNo(no); if(!j) return;
+    var pis=byJ[no];
+    var isMain=(no===mainNo);
+    h+='<div class="ps-sec'+(isMain?'':' col')+'" data-sec="'+no+'">'
+      +'<div class="ps-h" data-sec="'+no+'"'+(isMain?'':' data-fold="1"')+'>'
+      +'<span>'+esc(j.vol)+'　'+esc(short(j.name))+'　<span class="ps-more">'+pis.length+' 处'+(isMain?'':'　展开 ﹀')+'</span></span>'
+      +'<span class="ps-go" data-j="'+no+'">全篇 ›</span></div>';
+    pis.forEach(function(pi){
+      var t=(j.paras&&j.paras[pi])||'';
+      if(!t) return;
+      h+='<div class="ps-e" data-j="'+no+'" data-pi="'+pi+'">'
+        +'<div class="pe-k">第 '+j.no+' 篇·段 '+(pi+1)+'<span class="pe-m">'+(isS[no+'_'+pi]?'事迹':'相关')+'</span></div>'
+        +'<div class="pe-t">'+esc(t)+'</div>'
+        +'<div class="pe-go">原文 ›</div></div>';
+    });
+    h+='</div>';
+  });
+
+  $('#pBody').innerHTML=h;
+  $('#peTitle').textContent=p.n+(p.z&&p.z!=='—'?'　'+p.z:'');
+  $('#pers').classList.add('on');
+  var pb=$('#peBody');
+  pb.scrollTop=0;
+  requestAnimationFrame(function(){ pb.scrollTop=0; });
+  setTimeout(function(){ pb.scrollTop=0; },140);
+  $('#peBack').onclick=closePerson;
+  $$('#pBody .ps-e').forEach(function(el){
+    el.onclick=function(ev){ ev.stopPropagation(); closePerson(); goJuan(parseInt(el.dataset.j,10), parseInt(el.dataset.pi,10)); };
+  });
+  $$('#pBody .ps-h').forEach(function(el){
+    el.onclick=function(ev){
+      var g=ev.target.closest('[data-j]');
+      if(g) return;
+      var sec=el.closest('.ps-sec');
+      if(!sec) return;
+      sec.classList.toggle('col');
+      if(!sec.classList.contains('col')){ sec.classList.remove('x-in'); void sec.offsetWidth; sec.classList.add('x-in'); }
+      var more=el.querySelector('.ps-more');
+      if(more){ var txt=more.textContent;
+        if(sec.classList.contains('col')) more.textContent=txt.replace('收起 ﹀','展开 ﹀');
+        else more.textContent=txt.replace('展开 ﹀','收起 ﹀');
+      }
+    };
+  });
+  $$('#pBody [data-j]').forEach(function(el){
+    if(el.classList.contains('ps-e')||el.classList.contains('ps-h')) return;
+    el.onclick=function(){ closePerson(); goJuan(parseInt(el.dataset.j,10), null); };
+  });
+}
+
+
+function closePerson(){ var pe=$('#pers'); if(pe) pe.classList.remove('on'); }
+
+/* 典故详解 */
+function openQuote(i){
+  var x=D.quotes[i]; if(!x) return;
+  var no=x[1], pi=x[6], j=no>0?byNo(no):null;
+  var par=(j&&pi>0&&j.paras&&j.paras[pi-1])?j.paras[pi-1]:'';
+  if(par && par.length>190) par=par.slice(0,190)+'…';
+  var ids=x[5]|| (j?j.name:'');
+  var h='<div class="qd-k">Idiom</div>'
+    +'<div class="qd-h">'+esc(x[0])+'</div>'
+    +(x[4]?'<div class="qd-py">'+esc(x[4])+'</div>':'')
+    +'<div class="qd-rule"></div>'
+    +'<div class="qd-df">'+esc(x[3])+'</div>'
+    +(x[2]?'<div class="qd-qr"><div class="qd-qt">「'+esc(x[2])+'」</div>'
+      +'<div class="qd-src">'+(j?esc(j.vol)+'　'+esc(j.name):'出处未详')+(pi>0?'　第 '+pi+' 段':'')+'</div></div>':'')
+    +(par?'<div class="qd-par"><div class="qd-pl">出　处　段　落</div><div class="qd-pt">'+esc(par)+'</div></div>':'')
+    +'<button class="qd-go" id="qsGo"><span>'+(j?'读原文　'+esc(short(j.name)):'回原典')+(pi>0?'　第 '+pi+' 段':'')+'</span><i>原文 ›</i></button>';
+  $('#qsInner').innerHTML=h;
+  $('#qsTitle').textContent='典　故';
+  $('#qs').classList.add('on');
+  var b=$('#qsBody');
+  if(b){ b.scrollTop=0; }
+  function zero(){ var bb=$('#qsBody'); if(bb) bb.scrollTop=0; }
+  setTimeout(zero,0); setTimeout(zero,120); setTimeout(zero,300);
+  var go=$('#qsGo');
+  if(go) go.onclick=function(){ closeQuote(); if(j) goJuan(no, pi>0?pi-1:null); };
+}
+function closeQuote(){ var q=$('#qs'); if(q) q.classList.remove('on'); }
+$('#qsBack').onclick=closeQuote;
+
+/* ================= 人物 ================= */
+function renderRen(){
+  var qq=S.renQ.trim(), nq=norm(qq);
+  var list=D.persons.filter(function(p){
+    if(S.eraFilter && p.e!==S.eraFilter) return false;
+    if(nq && !(norm(p.n).indexOf(nq)>=0||norm(p.z).indexOf(nq)>=0||norm(p.r).indexOf(nq)>=0||norm(p.b).indexOf(nq)>=0)) return false;
+    return true;
+  });
+  function railb(e,label,n){
+    return '<button class="railb'+(S.eraFilter===e?' on':'')+'" data-era="'+(e||'')+'">'
+      +'<span class="rl-t">'+label+'</span><span class="rl-n">'+n+'</span></button>';
+  }
+  var rail='<aside class="rail">'
+    +railb(null,'全部',D.persons.length)
+    +ERAORDER.map(function(e){
+        var c=D.persons.filter(function(p){return p.e===e}).length;
+        return railb(e,ERA[e],c);
+      }).join('')
+    +'</aside>';
+
+  var cards=list.map(function(p){
+    var jj=p.j.slice(0,3).map(function(n){var x=byNo(n);return '<span data-j="'+n+'">'+esc(short(x.name))+'</span>'}).join('');
+    return '<div class="pcard" data-p="'+esc(p.n)+'">'
+      +'<div class="pch"><div style="flex:1"><div class="pn">'+esc(p.n)+'</div>'
+      +(p.z&&p.z!=='—'?'<div class="pz">字 '+esc(p.z)+'</div>':'')+'</div>'
+      +'<span class="ps">'+ERA[p.e]+'</span></div>'
+      +'<div class="prole">'+esc(p.r)+'</div>'
+      +'<div class="pbio">'+esc(p.b)+'</div>'
+      +'<div class="pjs">'+jj+'</div></div>';
+  }).join('');
+
+  $('#pin-ren').innerHTML='<div class="ph"><div class="k">FIGURES · 一百一十九人</div><div class="t">人　物</div>'
+      +'<div class="d">自黄帝至太史公，择其传主与关键人物一百一十九位，每人皆可溯至本传。</div></div>'
+      +'<div class="renwrap">'+rail
+      +'<div class="renmain">'
+        +'<div class="sbox"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>'
+        +'<input id="renQ" placeholder="搜索人物 · 身份 · 事迹" value="'+esc(qq)+'"></div>'
+        +(cards||'<div class="empty">未　见　其　人</div>')
+      +'</div></div>';
+
+  $$('#pin-ren .railb').forEach(function(el){el.onclick=function(){ S.eraFilter=el.dataset.era||null; renderRen(); window.scrollTo(0,0); }});
+  var inp=$('#renQ');
+  inp.oninput=function(){ S.renQ=inp.value; var pos=inp.selectionStart; renderRen(); var n=$('#renQ'); n.focus(); try{n.setSelectionRange(pos,pos)}catch(e){} };
+  $$('#pin-ren .pcard').forEach(function(el){
+    el.onclick=function(e){
+      var s=e.target.closest('[data-j]');
+      if(s){ location.hash='#/juan/'+s.dataset.j; return; }
+      openPerson(el.dataset.p);
+    };
+  });
+}
+
+/* ================= 时代 ================= */
+function renderShi(){
+  var cur=S.shiEra;
+  function rb(id,label,n){
+    return '<button class="railb'+(cur===id?' on':'')+'" data-e="'+(id||'')+'">'
+      +'<span class="rl-t">'+label+'</span><span class="rl-n">'+n+'</span></button>';
+  }
+  var rail='<aside class="rail">'
+    +rb(null,'全部',D.juan.length)
+    +D.eras.map(function(e){ return rb(e.id,e.name,e.juan.length); }).join('')
+    +'</aside>';
+  var eras=D.eras.filter(function(e){ return !cur||e.id===cur; }).map(function(e){
+    var cap=cur?999:12;
+    var jj=e.juan.slice(0,cap).map(function(n){var j=byNo(n);return '<span data-j="'+n+'">'+esc(short(j.name))+'</span>'}).join('');
+    var more=e.juan.length>cap?'<span class="gomo">＋'+(e.juan.length-cap)+' 篇</span>':'';
+    return '<div class="era"><div class="era-e">'+e.span+'</div><div class="era-n">'+e.name+'</div>'
+      +'<div class="era-s">'+e.sub+'</div><div class="era-d">'+e.desc+'</div>'
+      +'<div class="ej">'+jj+more+'<span class="go" data-pa="'+e.id+'">人物 →</span></div></div>';
+  }).join('');
+  $('#pin-shi').innerHTML='<div class="ph"><div class="k">TIMELINE · 三千余年</div><div class="t">时　代</div>'
+    +'<div class="d">自涿鹿之战至太史公成书，八段兴亡。每一时期之下，是《史记》记述该世的篇目。</div></div>'
+    +'<div class="renwrap">'+rail+'<div class="renmain"><div class="pwrap"><div class="tl">'+eras+'</div></div></div></div>';
+  $$('#pin-shi .railb').forEach(function(el){ el.onclick=function(){ S.shiEra=el.dataset.e||null; renderShi(); window.scrollTo(0,0); }; });
+  $$('#pin-shi .ej span').forEach(function(el){
+    el.onclick=function(){
+      if(el.dataset.pa){ S.eraFilter=el.dataset.pa; location.hash='#/ren'; return; }
+      if(el.dataset.j) location.hash='#/juan/'+el.dataset.j;
+    };
+  });
+}
+function renderTi(){
+  var cur=S.topicOpen||D.topics[0].id, picked=null;
+  function rb(t){
+    if(t.id===cur) picked=t;
+    return '<button class="railb'+(t.id===cur?' on':'')+'" data-t="'+t.id+'">'
+      +'<span class="rl-t">'+t.name.slice(0,2)+'</span><span class="rl-n">'+t.cnt+'</span></button>';
+  }
+  var rail='<aside class="rail">'+D.topics.map(rb).join('')+'</aside>';
+  if(!picked) picked=D.topics[0];
+  var jj=D.juan.filter(function(j){return j.tags.indexOf(picked.id)>=0}).map(function(j){
+    return '<span data-j="'+j.no+'">'+esc(short(j.name))+'</span>';
+  }).join('');
+  $('#pin-ti').innerHTML='<div class="ph"><div class="k">THEMES · 八个门类</div><div class="t">专　题</div>'
+    +'<div class="d">不依体裁，而依世事。同一篇可分属数类，此为读《史记》的另一条路。</div></div>'
+    +'<div class="renwrap">'+rail+'<div class="renmain"><div class="pwrap">'
+      +'<div class="tsec"><div class="tsec-h"><div class="tsec-n">'+picked.name+'</div>'
+        +'<div class="tsec-e">'+picked.en+' · '+picked.cnt+' 篇</div></div>'
+        +'<div class="tdesc">'+picked.desc+'</div>'
+        +'<div class="tjs vert">'+jj+'</div></div>'
+    +'</div></div></div>';
+  $$('#pin-ti .railb').forEach(function(el){
+    el.onclick=function(){ S.topicOpen=el.dataset.t; renderTi(); window.scrollTo(0,0); };
+  });
+  $$('#pin-ti .tjs span').forEach(function(el){el.onclick=function(e){ e.stopPropagation(); location.hash='#/juan/'+el.dataset.j; }});
+}
+
+/* ================= 典故 ================= */
+(function(){
+  function typeOf(no){ var j=no>0?byNo(no):null; return j?j.type:'其他'; }
+  window.renderJu = function(){
+    var pin=$('#pin-ju');
+    if(pin.dataset.built==='1'){ juApply(); return; }
+    var Q=D.quotes, tot=Q.length;
+    var cnt={}; var TYPES=['本纪','表','书','世家','列传'];
+    TYPES.forEach(function(t){cnt[t]=0});
+    for(var i=0;i<tot;i++){ Q[i]._i=i; var no=Q[i][1]; if(no<0) no=0; var tc=typeOf(no); cnt[tc]=(cnt[tc]||0)+1; }
+    var cur=S.juType||null;
+    function rb(id,label,n){
+      return '<button class="railb'+(cur===id?' on':'')+'" data-ty="'+(id||'')+'">'
+        +'<span class="rl-t">'+label+'</span><span class="rl-n">'+n+'</span></button>';
+    }
+    var rail='<aside class="rail">'+rb(null,'全部',tot)
+      +TYPES.concat(cnt['其他']?['其他']:[]).map(function(t){ return rb(t,t==='其他'?'未详':t,cnt[t]||0); }).join('')+'</aside>';
+    /* 全部典故按篇序平铺，左栏按体裁筛选（CSS 过滤，不重建 DOM） */
+    var order=[]; for(var k=0;k<tot;k++) order.push(k);
+    order.sort(function(x,y){
+      var nx=Q[x][1], ny=Q[y][1];
+      if(nx<0) nx=999; if(ny<0) ny=999;
+      return nx-ny || x-y;
+    });
+    var cards=order.map(function(k){
+      var x=Q[k], no=x[1], j=no>0?byNo(no):null, ty=typeOf(no>=0?no:0);
+      return '<div class="qc" data-i="'+k+'" data-ty="'+ty+'">'
+        +'<div class="qim">'+esc(x[0])+(x[4]?'<span class="qpy">'+esc(x[4])+'</span>':'')+'</div>'
+        +'<div class="qdf">'+esc(x[3])+'</div>'
+        +(x[2]?'<div class="qor">「'+esc(x[2])+'」</div>':'')
+        +'<div class="qsrc">'+(j?esc(short(j.name)):'出处未详')+(x[6]>0?' · 第 '+x[6]+' 段':'')+'</div></div>';
+    }).join('');
+    pin.innerHTML='<div class="ph"><div class="k">IDIOMS · 成语典故全录</div><div class="t">典　故</div>'
+      +'<div class="d">《史记》成句而后世沿用为成语者，凡 <b>'+tot+'</b> 条；择左栏体裁，即列该体全部典故，点一条先读释义，再由详解页入原书。</div></div>'
+      +'<div class="renwrap">'+rail+'<div class="renmain"><div class="pwrap" style="padding-top:8px">'
+        +'<div class="qcnt"><span id="juStat"></span><span class="qhint">点一条读详解</span></div>'
+        +'<div id="qList">'+cards+'</div>'
+      +'</div></div></div>';
+    pin.dataset.built='1';
+    $$('#pin-ju .railb').forEach(function(el){
+      el.onclick=function(){ S.juType=el.dataset.ty||null; juApply(); window.scrollTo(0,0); };
+    });
+    $('#qList').onclick=function(ev){
+      var el=ev.target.closest('.qc'); if(!el) return;
+      openQuote(parseInt(el.dataset.i,10));
+    };
+    juApply();
+  };
+  function juApply(){
+    var list=$('#qList'); if(!list) return;
+    var t=S.juType||null, Q=D.quotes, n=0, ss={}, p=0;
+    for(var i=0;i<Q.length;i++){
+      var no=Q[i][1]; if(no<0) no=0;
+      if(t && typeOf(no)!==t) continue;
+      n++; if(no>0 && !ss[no]){ ss[no]=1; p++; }
+    }
+    if(t) list.setAttribute('data-f',t); else list.removeAttribute('data-f');
+    var st=$('#juStat'); if(st) st.textContent='共 '+n+' 条 · 出自 '+p+' 篇';
+    $$('#pin-ju .railb').forEach(function(el){
+      el.classList.toggle('on', (el.dataset.ty||null)===t);
+    });
+  }
+})();
+
+
+/* ================= 搜索 ================= */
+function runSearch(){
+  var v=$('#slInput').value.trim(), box=$('#slRes');
+  if(!v){ box.innerHTML='<div class="slempty">输入篇名、人名、典故或正文</div>'; return; }
+  var nv=norm(v);
+  if(!nv){ box.innerHTML='<div class="slempty">输入篇名、人名、典故或正文</div>'; return; }
+  var js=D.juan.filter(function(j){return norm(j.name).indexOf(nv)>=0||norm(j.vol).indexOf(nv)>=0}).slice(0,10);
+  var ps=D.persons.filter(function(p){return norm(p.n).indexOf(nv)>=0||norm(p.z).indexOf(nv)>=0||norm(p.b).indexOf(nv)>=0}).slice(0,10);
+  var qs=D.quotes.filter(function(x){return norm(x[0]).indexOf(nv)>=0}).slice(0,6);
+  var hits=[], total=0;
+  for(var a=0;a<D.juan.length;a++){
+    var j=D.juan[a], cnt=0;
+    var np=j._np || (j._np=j.paras.map(norm));
+    for(var i=0;i<j.paras.length;i++){
+      var k=np[i].indexOf(nv);
+      while(k>=0){
+        total++;
+        if(cnt<2 && hits.length<18){
+          hits.push({no:j.no,pi:i,t:j.paras[i],k:k,nm:j.name,vol:j.vol}); cnt++;
+        }
+        k=np[i].indexOf(nv,k+nv.length);
+      }
+    }
+  }
+  function snip(t,k){
+    var a=Math.max(0,k-14), b=Math.min(t.length,k+nv.length+30);
+    var pre=a>0?'…':'', suf=b<t.length?'…':'';
+    return pre+esc(t.slice(a,k))+'<em>'+esc(t.slice(k,k+nv.length))+'</em>'+esc(t.slice(k+nv.length,b))+suf;
+  }
+  var h='';
+  if(js.length) h+='<div class="slg">篇　目</div>'+js.map(function(j){
+    return '<div class="sli" data-j="'+j.no+'"><span class="slt">'+esc(short(j.name))+'</span><span class="sls">'+j.type+' · '+j.vol+'</span></div>';}).join('');
+  if(ps.length) h+='<div class="slg">人　物</div>'+ps.map(function(p){
+    return '<div class="sli" data-p="'+esc(p.n)+'"><span class="slt">'+esc(p.n)+'</span><span class="sls">'+esc(p.r)+' · '+ERA[p.e]+'</span></div>';}).join('');
+  if(qs.length) h+='<div class="slg">典　故</div>'+qs.map(function(x){
+    return '<div class="sli" data-j="'+x[1]+'"><span class="slt">'+x[0]+'</span><span class="sls">'+esc(x[3].slice(0,24))+'…</span></div>';}).join('');
+  if(hits.length) h+='<div class="slg">正　文 · '+(total>hits.length?('共 '+total+' 处，示 '+hits.length):('共 '+total+' 处'))+'</div>'
+    +hits.map(function(b){
+    return '<div class="sli" data-j="'+b.no+'" data-pi="'+b.pi+'"><span class="slt" style="font-size:12px;color:var(--tx3)">'
+      +esc(short(b.nm))+'　段'+(b.pi+1)+'</span><span class="sls">'+snip(b.t,b.k)+'</span></div>';}).join('');
+  box.innerHTML=h||'<div class="slempty">未　得</div>';
+  $$('#slRes .sli').forEach(function(el){
+    el.onclick=function(){
+      if(el.dataset.p){
+        closeSearch(); openPerson(el.dataset.p); return;
+      }
+      if(el.dataset.j){
+        var no=parseInt(el.dataset.j,10);
+        var pi = el.dataset.pi!=null ? parseInt(el.dataset.pi,10) : null;
+        closeSearch(); goJuan(no,pi);
+      }
+    };
+  });
+  box.scrollTop=0;
+}
+function openSearch(){ $('#search').classList.add('on'); var i=$('#slInput'); i.value=''; runSearch(); setTimeout(function(){i.focus()},80); }
+function closeSearch(){ $('#search').classList.remove('on'); $('#slInput').blur(); }
+
+/* ================= 事件 ================= */
+/* ================= 卷外：太史公与报任安书 ================= */
+var ST_LIFE=[{"k": "序幕 · 一部没有署名的书", "s": "长安 · 公元前一世纪", "ps": ["公元前一世纪，长安。未央宫的灯还亮着，值房里坐着一个四十上下的男人。他伏在竹简上，一笔一笔地写，写得很慢——因为每动一下，身上那道旧伤就跟着疼一次。", "他写的这本书，一共一百三十篇，五十二万六千五百字。从黄帝，一直写到他自己活着的这个年代。", "这个体量，在没有纸、没有印刷机的年代，是一个人一笔一笔刻出来的。写一遍就是几年，写错一个字就得重来。", "可他心里清楚：这书，他大概看不到它被人读的那一天。所以他在序里留了八个字——藏之名山，副在京师。正本藏进山里，副本留在京城，等后世一个能读懂它的人。", "这个人叫司马迁。接下来我们不说这本书，只说这个人——他是怎么走到这张桌子前的，又为什么非把这本书写完不可。"]}, {"k": "第一幕 · 龙门", "s": "公元前 145 年（一说前 135）", "ps": ["黄河在晋陕峡谷里拐了个弯，那地方叫龙门。公元前一四五年前后，一个男孩在这里出生。", "他家不是豪门，是史官。往上数，司马氏从周代起就干这一行——不是写故事的，是替国家记事的人：看星象、记灾异、修历法、管图籍。说白了，一家子替时间记账，记了几百年。", "他父亲司马谈，是汉朝的太史令。这官听着威风，其实不算重臣，皇帝祭祀、封禅、改历的时候用得着，平时就是个管档案的。", "生在这样的家里，他从小就知道自己以后要干什么。不是志向，是差事。"]}, {"k": "第二幕 · 十岁诵古文", "s": "长安", "ps": ["这孩子十岁就能读古文。不是背几首唐诗，是《尚书》那种——每个字都认得，连起来却看不懂的上古文献。", "他后来跟孔安国学古文《尚书》，又跟董仲舒学《春秋》。一个讲文本，一个讲大义，两门都学到了根上。", "父亲给他排的路很清楚：先把天下的字读遍，再把天下的地走遍，最后才轮到你动笔。"]}, {"k": "第三幕 · 二十岁的壮游", "s": "约公元前 126 年", "ps": ["二十岁那年，他背上一只包袱，出了长安。", "往南，过长江、洞庭，上会稽山去看传说中大禹留下的洞穴；登九疑山，望舜的葬处；在沅水湘水边上，想起屈原。往北，到汶水泗水，去齐鲁之都听人讲学，亲眼见到孔子留下的风气。中间经鄱、薛、彭城，在陈蔡之间困过，最后过梁、楚回长安。", "这不像游山玩水，更像一场持续好几年的调查。他在为一本还没动笔的书，一寸一寸量土地，一处一处找老人问话。", "二十年后他写《五帝本纪》，开篇第一句就是：余尝西至空峒，北过涿鹿，东渐于海，南浮江淮。别把这句当修辞——那是他的行程记录。"]}, {"k": "第四幕 · 郎中与西南", "s": "公元前 111 年", "ps": ["后来他入朝做了郎中，成了武帝身边的侍从，跟着皇帝出行、祭祀、巡狩。", "元鼎六年，他奉命出使巴蜀以南，一路到邛、笮、昆明。这是他一生里唯一一次以朝廷使者的身份远行。", "回长安复命的时候，父亲已经病得很重了。"]}, {"k": "第五幕 · 封禅之憾", "s": "元封元年 · 公元前 110 年", "ps": ["元封元年，武帝要上泰山封禅。这是汉家最隆重的一场典礼，太史令本该在场——把它记下来，本来就是他的差事。", "可司马谈病了，被留在周南，没能跟去。一个史官，错过了本朝最重大的现场。这口气咽不下去，病情一下子重了。", "司马迁赶到的时候，父亲已经快不行了。他拉着儿子的手，哭着说了一段话。这段话，司马迁记了一辈子，也照着它活了一辈子。", "意思很直白：我死了，你一定接着做太史；做了太史，别忘了我一直想写的那部书。孝，从侍奉双亲开始，到侍奉君主，最后落到自己立身——扬名后世，让父母也跟着显耀，这才是最大的孝。", "这不是交代后事，这是把一副担子硬塞到儿子手里。从那天起，那部书就不再是他一个人的事了。"], "ys": ["餘死，汝必爲太史；爲太史，無忘吾所欲論著矣。且夫孝始於事親，中於事君，終於立身。揚名於後世，以顯父母，此孝之大者。"]}, {"k": "第六幕 · 三年之后", "s": "元封三年 · 公元前 108 年", "ps": ["元封三年，他继任太史令。", "上任后干的第一件事，是把皇家档案库翻了个底朝天——石室金匮里那些用丝绳捆着的竹简木牍，一捆一捆解开，比对、抄录、考订。这活儿没人替他干，也急不得。", "他还在父亲的旧稿上接着往下写。父亲生前说过一句更大的话：周公死后五百年出了孔子，孔子死后到如今又是五百年，中间该有人把《春秋》那条线接下去——大概就是指我吧，我怎么敢推。", "我怎么敢推。这五个字，后来成了他一生的注脚。"], "ys": ["自周公卒五百歲而有孔子，孔子卒後至於今五百歲，有能紹明世、正《易傳》、繼《春秋》、本《詩》《書》《禮》《樂》之際？意在斯乎！意在斯乎！小子何敢讓焉。"]}, {"k": "第七幕 · 太初改历", "s": "太初元年 · 公元前 104 年", "ps": ["太初元年，武帝下令改历。他参与其中，和唐都、落下闳一起造出《太初历》：以正月为一年的开头，改服色，定官名，把汉家的时间重新排了一遍。", "也是这一年，他正式动笔写《史记》。他给自己划了终点：写到太初年间为止。", "各位可以算算他当时的状态：三十多岁，皇帝信他，父亲的书在他手上，天下太平。", "如果故事到这儿就结束，他不过是汉代一个称职的史官，史书上大概只留一行字。"]}, {"k": "第八幕 · 天汉二年的那一仗", "s": "公元前 99 年", "ps": ["天汉二年，塞外。李陵带着五千步卒出居延，往北走了三十天，一头撞上匈奴单于的八万骑兵。", "八天八夜，边打边退，箭射光了，粮吃完了，刀砍到卷刃，最后李陵降了。", "消息传回长安，满朝文武口径一致：该杀。只有一个人站出来说了不一样的话。", "司马迁说：李陵这个人，对父母孝，对朋友信，见钱不贪，分东西讲道理，待人谦让，总想着奋不顾身去应国家的急难。这一仗他是败了，可看他平时的为人，他大概是想留一条命，将来再报汉朝。", "这话不算错，可时机全错。武帝认定他是在贬低贰师将军李广利、在拿话骗朝廷。一句话，他进了监狱。", "一个替皇帝记事的人，因为一句实话，成了阶下囚。"], "ys": ["陵事親孝，與士信，臨財廉，取予義，分別有讓，恭儉下人，常思奮不顧身以殉國家之急。"]}, {"k": "第九幕 · 狱", "s": "天汉二年冬", "ps": ["按汉律，死罪可以拿钱赎。", "司马迁拿不出。他自己写：家贫，货赂不足以自赎——家里穷，凑不出那笔赎命的钱。", "更凉的是下一句：交游莫救，左右亲近不为一言。平时来往的那些人，没一个出面；身边亲近的，没一个替他说句话。", "他这才看清自己在朝廷里到底值多少：一个管星历和档案的人，出了事，没人觉得值得捞。", "判下来：诬罔，当死。摆在面前两条路——死，或者接受腐刑。"]}, {"k": "第十幕 · 腐刑", "s": "天汉三年 · 公元前 98 年", "ps": ["他选了后一条。", "那是汉代最叫人看不起的一种刑。受了这个刑，人就成了刑余之人——按当时的规矩，这种人连祖坟都不该进，同族的人提起他都觉得羞。", "他后来在《报任安书》里把这桩事写成四句排比。四个莫字，一句比一句低，压到最后没有退路。", "一个替国家记了几百年事的家族，最后被国家这样处理了一次。"], "ys": ["禍莫憯於欲利，悲莫痛於傷心，行莫醜於辱先，詬莫大於宮刑。"]}, {"k": "第十一幕 · 中书令", "s": "太始元年 · 公元前 96 年", "ps": ["太始元年，他出狱，做了中书令——管皇帝诏令的出入，能进出禁中，史书给了三个字：尊宠任职。", "看着是升了。可这是个由宦官担任的职位，让他去做，等于让全朝廷都知道他身上少了什么。", "他照样每天上班。心里呢？他自己写：肠一日而九回，坐着恍惚像丢了什么东西，出门不知道该往哪儿走；一想起这桩耻辱，汗就从背上透到衣服。", "所有人都觉得这个人完了。他只是在等一件事做完。"], "ys": ["是以腸一日而九回，居則忽忽若有所亡，出則不知其所往。每念斯恥，汗未嘗不發背沾衣也。"]}, {"k": "第十二幕 · 灯下", "s": "约公元前 93—前 91 年", "ps": ["他没死。他要写完那本书。", "理由他自己说过：所以隐忍苟活，幽于粪土之中而不辞者，恨私心有所不尽，鄙陋没世，而文采不表于后也。", "私心在这儿不是私欲，是他私下里那点志向。他怕的不是死，是死得太早——书没写完，文章没留下，人就没了。", "从那天起，他写书不再是为父亲交差。他要证明一件事：一个被夺走尊严的人，还能留下一点别人夺不走的东西。"], "ys": ["所以隱忍苟活，幽於糞土之中而不辭者，恨私心有所不盡，鄙陋沒世，而文采不表於後也。"]}, {"k": "第十三幕 · 一百三十篇", "s": "书成", "ps": ["他给自己定了条规矩：不全写成功者。", "本纪留给帝王；十篇表把三千年的世系和大事压成一张张格子；八篇书专记制度——礼、乐、律、历、天官、封禅、河渠、平准；世家留给诸侯，也留给孔子和陈涉；列传留给人臣，也留给刺客、游侠、商人、滑稽、日者、龟策——那些在正史里本来没有位置的人。", "他把项羽写进本纪，尽管项羽一天皇帝也没做过；给陈涉写世家，尽管陈涉只称了六个月的王；给商人写《货殖列传》，让做生意的人第一次进了史书。", "一百三十篇：本纪十二、表十、书八、世家三十、列传七十。这是中国第一部纪传体通史，也是头一回，失败者、底层人、被侮辱的人，在史书里各有一个位置。", "这一条，是他拿自己那条命换来的体会。"]}, {"k": "第十四幕 · 藏之名山", "s": "征和二年 · 公元前 91 年", "ps": ["征和二年，任安下狱。他在狱里给司马迁写信，不是求情，是责备：你当着太史令，为什么不为朝廷推荐人才？为什么一直不说话？", "司马迁回了这封信。信里第一次把自己为什么还活着，写得明明白白：书已经写成了，藏之名山，副本留在京师，等后世一个能读懂它的人。", "这不是辩白，是交代。他一生里最不体面的部分，全放进了这封写给将死之人的信里。"], "ys": ["僕誠已著此書，藏之名山，傳之其人，通邑大都，則僕償前辱之責，雖被萬戮，豈有悔哉！"]}, {"k": "尾声 · 是非乃定", "s": "约公元前 87 年", "ps": ["他大约死在公元前八十七年前后。卒年不详。死在哪儿、葬在哪儿，史书一个字没写。", "他给自己留过一句话：要之死日，然后是非乃定。是非这东西，要等到人死了才定得下来。", "两千多年过去了。那本书还在，读它的人换了一代又一代；写书的人，连一座说得清的坟都没有。", "鲁迅后来给了它十个字：史家之绝唱，无韵之离骚。"]}];
+var ST_BAO=[{"k": "序 · 一封迟到的回信", "s": "征和二年 · 长安", "ps": ["征和二年，长安城血流成河。太子刘据被人用巫蛊栽了罪名，起兵，兵败，自杀。", "任安当时是北军使者护军。太子拿着符节命令他发兵，他接了符节，却把营门关上了，一个人也没放出去。", "事情平了以后，武帝说了六个字：安坐观成败，怀二心。腰斩。", "任安在狱里给司马迁写了一封信。这封信不是求情，是责备——你当着太史令，为什么不为朝廷推荐人才？为什么一直不说话？", "司马迁很久没回。等他回信的时候，任安已经快死了。这封信，就是《报任安书》：两千多字，一路往下走，走到最后没有再回头。下面按原信的次序，一节一节讲。"]}, {"k": "一 · 把自己写成牛马", "s": "开场，先自贬三级", "ps": ["信的第一句，他没用太史令司马迁这个头衔，写的是：太史公牛马走司马迁。牛马走，就是替人赶车牵马的仆役。", "一个出入过禁中的官，给自己挑了这么个称呼。这不是客套，是先把位置摆到最低——位置低了，后面每句话才站得住。", "接着他替自己解释为什么一直不回信：请略陈固陋，阙然久不报，幸勿为过。意思是：让我把心里这点浅陋的想法说清楚，拖了这么久没回，别怪我。"]}, {"k": "二 · 我们家的分量", "s": "自陈门第，句句是怨", "ps": ["他说得更狠：我们家的先人，没有剖符丹书的功劳——不是开国列侯；掌的不过是文史星历，接近卜祝之间；在主上眼里，是戏弄的对象，像倡优一样养着；在世俗眼里，也是被轻视的。", "这三层是往下压的：不是功臣，不是重臣，连正经文官都算不上。", "他先把自己在社会上的分量说透了，才敢说后面那句最要紧的话。"]}, {"k": "三 · 九牛一毛", "s": "如果我当时就死了", "ps": ["假令仆伏法受诛，若九牛亡一毛，与蝼蚁何以异。", "假使我当时就伏法被杀，不过像九头牛身上掉了一根毛，跟踩死一只蚂蚁有什么区别。", "后面还有更凉的一句：世人不会把我和死节之士摆在一起，只会说这人智穷罪极，到底还是没逃掉，死了。", "说白了：他这条命，在当时并不值钱。这一点，他在牢里就想明白了。"]}, {"k": "四 · 全篇的转轴", "s": "十个字，两千年", "ps": ["人固有一死，或重于泰山，或轻于鸿毛，用之所趋异也。", "这是整封信的支点。他不谈忠，不谈节，只谈一个词：分量。同样是死，落在不同的地方，重量不一样。", "所以后面他所有的选择，都能用这一句来验算。他是在拿自己这条命，去称那部还没写完的书。"]}, {"k": "五 · 为什么不死", "s": "忍辱的理由", "ps": ["他给了答案：所以隐忍苟活，幽于粪土之中而不辞者，恨私心有所不尽，鄙陋没世，而文采不表于后也。", "私心在这儿不是私欲，是他私下里那点志向。他真正怕的不是死，是死得太早——书没写完，文章没能留下来。", "这句话之后，他才敢把话说满。他活着，是有账要还的。"]}, {"k": "六 · 八个受难者", "s": "一口气举完，全是同类", "ps": ["古者富贵而名摩灭，不可胜记，唯倜傥非常之人称焉。", "然后他一口气点了八个人：西伯被拘，演出了《周易》；仲尼困厄，作了《春秋》；屈原被放逐，才有了《离骚》；左丘失明，才有了《国语》；孙子被砍了膝盖，《兵法》才修出来；吕不韦迁到蜀地，《吕览》才传下来；韩非被囚在秦，《说难》《孤愤》才写出来。", "八个例子，八个受难的人，八个都是在最坏的处境里写出东西的人。", "他把自己排进了这条队伍。这一节，是整封信里最重的一段点名。"]}, {"k": "七 · 他要写的是什么", "s": "一百三十篇的野心", "ps": ["仆窃不逊，近自托于无能之辞，网罗天下放失旧闻，考之行事，稽其成败兴坏之理，凡百三十篇。", "然后是三句最常被人引的话：究天人之际，通古今之变，成一家之言。", "注意最后那句。不是整理材料，不是替朝廷修史，是他自己要立一家之说。这话在汉代的分量，比今天听起来重得多。"]}, {"k": "八 · 极刑而无愠色", "s": "这笔账怎么算", "ps": ["草创未就，会遭此祸，惜其不成，是以就极刑而无愠色。", "草稿还没成，恰好撞上这场祸；可惜书不成，所以受了极刑也没露出怨色。", "接着是他把账算给你看：书如果真的写成，藏之名山，传给能传的人，再流到通邑大都，那他就把先前受辱的债还上了；此后哪怕被杀一万次，也没什么可后悔的。", "他把自己这条命，押在一部还没写完的书上。而且，押赢了。"]}, {"k": "九 · 最后的收束", "s": "信到这里断了", "ps": ["要之死日，然后是非乃定。书不能悉意，略陈固陋。谨再拜。", "信到这儿就断了。他没有答应去救任安，也没有请他原谅。任安随后被腰斩。", "但那句要之死日，然后是非乃定留了下来。这句话既是回给任安的，也是回给他自己的。", "两千多年过去，是非确实在他死后才定。"]}];
+
+function bareK(k){ var a=String(k).split('·'); return a[a.length-1].trim(); }
+function stMu(it){
+  var h='<div class="stmu"><b>'+esc(it.k)+'</b>';
+  if(it.s) h+='<i>'+esc(it.s)+'</i>';
+  h+='</div>';
+  (it.ps||[]).forEach(function(t){ h+='<p class="stp">'+esc(t)+'</p>' });
+  (it.ys||[]).forEach(function(t){ h+='<div class="sty">'+esc(t)+'</div>' });
+  return h;
+}
+var ST_BAI=["像牛马一样替人奔走的仆役、太史公司马迁，再拜致意。", "少卿足下：前些日子承蒙您赐信，教我要谨慎待人接物，把推举贤才、引荐能人当作自己的事，情意恳切。像是怪我没有听从您的指教，反而随了世俗之人的话。我不敢这样。我虽然平庸无能，也曾听过德高望重的前辈留下的风范；只是自认为身体已残、身处污秽之地，一有行动就遭指责，想有所补益反倒受损，所以独自郁闷，能跟谁说呢？俗话说：为谁去做？让谁来听？钟子期死了，伯牙一辈子不再弹琴。为什么？士为知己者用，女为悦己者容。像我这样的人，身体已经残缺，即使才如随侯珠、和氏璧，行如许由、伯夷，终究不能以此为荣，只够让人耻笑、自取污辱罢了。", "来信本该及时答复，正好我随皇上东巡回来，又被琐事逼迫，见面的日子少，匆匆忙忙没有片刻工夫把心意说透。如今您背着不可测的罪名，再过一个月就到十二月，我又要随皇上去雍地，怕突然之间您就有不测，那我终究不能把胸中的愤懑向您说清，长逝者的魂魄会留下无穷遗恨。请让我粗略陈述浅陋之见。拖了这么久没回信，希望您不要怪罪。", "我听说：修身，是智慧的凭证；乐于施与，是仁的开端；取予得当，是义的标志；对耻辱的态度，是勇的决断；立名，是行的极致。士有这五样，才能立足于世，列入君子之林。所以祸没有比贪利更惨的，悲没有比伤心更痛的，行没有比辱没先人更丑的，耻没有比宫刑更大的。受过刑而活下来的人，不能与常人并列，不是一代如此，由来已久。从前卫灵公和雍渠同车，孔子就离开卫国去了陈国；商鞅靠景监引见，赵良为此寒心；赵谈陪文帝乘车，袁盎脸色都变了：自古以来就以此为耻。中等之才的人，事情一沾宦官，没有不伤心丧气的，何况慷慨之士呢！如今朝廷虽然缺人，怎么能让一个受过刀锯之刑的人，去推荐天下的豪杰俊才呢！我靠着先人留下的事业，得以在京城任职二十多年。自己想来：上不能进忠献信、以奇策才力著称而结好明主；其次不能拾遗补阙、招贤进能，让隐在岩穴的贤士显达；对外不能列身行伍、攻城野战，立斩将夺旗之功；最下也不能积日累劳、取得高官厚禄为宗族朋友争光。这四样没有一样做成，只是苟合取容，没有一点建树，由此可见。从前我也曾侧身下大夫之列，陪奉外廷末议。不趁那时申张纲纪、竭尽思虑，如今已经亏形成了打扫的奴隶，处在卑贱者之中，却想抬头扬眉评论是非，不也是轻视朝廷、羞辱当世之士吗？唉！唉！像我这样的人还说什么！还说什么！", "况且事情的前因后果不容易说清。我少年时没有超逸不羁的才华，成年后也没有乡里的称誉，幸而皇上因为我父亲的缘故，让我能献上微薄的技艺，出入宫禁之中。我以为头上顶着盆子就望不见天，所以断绝宾客往来，忘了家室产业，日夜想着竭尽自己不成材的才力，一心供职，以求讨皇上欢心。可事情却大谬不然！", "我和李陵都在朝中为官，平素并不亲近。志向不同，不曾一起举杯、接殷勤之欢。但我看他为人，是个自守节操的奇士：侍奉父母孝，与朋友交而有信，见财廉洁，取予合义，分别长幼有让，恭俭谦下，总想着奋不顾身去赴国家的急难。他平素蓄积的品德，我以为有国士之风。做人臣的，能出于万死不顾一生的考虑去赴公家之难，这已经难得。如今行事一有不当，那些只顾保全自身和妻儿的臣子就跟着夸大他的短处，我私下实在痛心。况且李陵带的步卒不满五千，深入戎马之地，足迹到单于王庭，像在虎口垂饵，向强胡四面挑战，仰对亿万之师，与单于连战十多天，杀伤超过自己的人数。敌人救死扶伤都来不及，毡裘君长都震惊恐怖，于是征调左右贤王，发动所有能开弓的人，一国合力围攻。转战千里，箭尽路穷，救兵不到，士卒死伤堆积。可李陵一声呼劳，士兵无不起身，流着泪，满脸是血，忍着哭，拉开空弓，冒着白刃，向北争死。李陵未覆没时，有使者来报，汉公卿王侯都举杯上寿。几天后，败报传来，皇上为此食不甘味、听朝不乐。大臣忧惧，不知怎么办。我不自量卑微，见皇上惨怆伤痛，真想献上自己款款的愚忠，认为李陵平素与士大夫绝甘分少，能得人死力，即使是古代名将也不能超过。身虽陷败，看他的意思，是想得到机会报答汉朝。事已无可奈何，他所摧毁挫败的，功劳也足以显扬于天下。我心里想陈述，却没有机会，正好皇上召问，我就以这个意思推说李陵之功，想宽慰皇上的心，堵住那些怨隙之辞。没能说明白，明主不晓，以为我在毁谤贰师将军、为李陵游说，于是把我交给法吏。拳拳之忠，终究不能自陈。因为被定为欺诳皇上，终于听从了吏议。家贫，钱财不够自赎，朋友无人营救，左右亲近不替我说一句话。身非木石，独自与法吏为伍，深囚牢狱之中，向谁诉说！这正是少卿亲眼所见，我做的事难道不是这样吗？李陵既已活着投降，败坏了他家的名声，而我又被置于蚕室，更被天下人耻笑。可悲啊！可悲啊！这些事不是轻易能对俗人说明白的。", "我的先人没有剖符丹书的功劳，掌的是文史星历，近于卜祝之间，本来就是主上戏弄的对象、像倡优一样养着，被流俗轻视。假使我伏法受诛，就像九头牛身上掉一根毛，与蝼蚁之死有什么不同？而世俗也不会把我与死节者并列，只会认为我智穷罪极、不能自免，终于就死罢了。为什么？平素所树立的就是这样。人固有一死，死或重于泰山，或轻于鸿毛，是所趋向不同。最上不辱没先人，其次不辱自身，其次不辱理色，其次不辱辞令，其次屈身受辱，其次易服受辱，其次关木索、挨杖打受辱，其次剃毛发、戴铁圈受辱，其次毁肌肤、断肢体受辱，最下腐刑，到了极点！《传》说刑不上大夫，这是说士节不可不勉励。猛虎在深山，百兽震恐；等到关进槛阱，就摇尾求食，这是威势约束渐渐造成的。所以士有画地为牢而势不可入、削木为吏而议不可对，是早已定计于未受辱之时。如今手脚被捆，戴木索，露肌肤，挨鞭打，囚在圜墙之中。这时候，见狱吏就叩头抢地，见徒隶就心惊喘息。为什么？威势约束造成的。到了这个地步，说不受辱，那是强颜罢了，有什么可贵！况且西伯是伯，被拘于羑里；李斯是相，受五刑；淮阴是王，在陈受械；彭越、张敖南面称孤，却系狱抵罪；绛侯诛诸吕，权倾五伯，囚于请室；魏其是大将，穿赭衣，关三木；季布做了朱家的钳奴；灌夫受辱于居室。这些人都身至王侯将相，声闻邻国，等到罪至法加，却不能引决自裁，落在尘埃之中。古今一样，哪里谈得上不受辱？由此说，勇怯是势，强弱是形。明白了，有什么奇怪！人不能早早在法网之外自裁，渐渐陵夷，到了鞭打之间才想引节，不是太晚了吗！古人所以慎重对大夫施刑，大概为此。", "人之常情没有不贪生怕死、念父母、顾妻子的，至于被义理所激的人就不这样，是有不得已。如今我不幸早失父母，无兄弟之亲，独身孤立，少卿你看我对妻子儿女怎样呢？况且勇者不必死节，怯夫慕义，何处不能勉励自己！我虽然怯懦想苟活，也颇知去就之分，何至于自沉于缧绁之辱！况且臧获婢妾尚能引决，何况我这种不得已的人！所以隐忍苟活、幽于粪土之中而不辞，是恨心里还有未尽之事，怕默默无闻地死去而文采不能表于后世。", "古来富贵而名声磨灭的不可胜记，只有倜傥非常之人被称道。文王被拘而演《周易》；仲尼困厄而作《春秋》；屈原放逐乃赋《离骚》；左丘失明厥有《国语》；孙子膑脚《兵法》修列；不韦迁蜀世传《吕览》；韩非囚秦而有《说难》《孤愤》；《诗》三百篇，大抵是圣贤发愤所作。这些人都是意有所郁结、不得通其道，所以述往事、思来者。至于左丘无目、孙子断足，终不可用，就退而著书立说，以舒其愤，想留下空文来表现自己。", "我不自谦，近来依托于无能之辞，搜集天下散失的旧闻，略考其事，综其终始，稽其成败兴坏的纪纲，上起轩辕，下到现在，作十表、本纪十二、书八章、世家三十、列传七十，共一百三十篇。也想借此究天人之际，通古今之变，成一家之言。草创未成，恰遭此祸，可惜它不成，所以受极刑而无愠色。我如果真的写成此书，藏在名山，传给可传之人，流布通邑大都，那就偿还了先前受辱的债，即使被杀一万次，又有什么可悔！然而这只能对智者说，难对俗人言！", "况且负罪之人不易安居，下流多谤议。我因说话遭此祸，重被乡党耻笑，污辱先人，还有什么脸面再上父母的坟墓？即使百代之后，污垢更重！所以我一日肠九回，坐着恍惚若有所失，出门不知往哪里去。每想到这耻辱，汗没有不从背上透到衣服的！我身为闺阁之臣，怎能自己引退藏进岩穴？所以暂且随俗浮沉、与时俯仰，以通其狂惑。如今少卿却教我去推贤进士，岂不是与我的私心相违吗？如今即使想雕琢自己、用美辞自饰，也无益，在俗人看来不可信，只够取辱罢了。总之，到死那天，是非才定。信不能尽意，略陈固陋。谨再拜。"];
+var ST_SRC=["太史公牛馬走司馬遷，再拜言。", "少卿足下：曩者辱賜書，教以慎於接物，推賢進士爲務，意氣勤勤懇懇。若望僕不相師，而用流俗人之言，僕非敢如此也。僕雖罷駑，亦嘗側聞長者之遺風矣。顧自以爲身殘處穢，動而見尤，欲益反損，是以獨抑鬱而誰與語。諺曰：“誰爲爲之？孰令聽之？”蓋鍾子期死，伯牙終身不復鼓琴。何則？士爲知己者用，女爲說己者容。若僕大質已虧缺矣，雖才懷隨和，行若由夷，終不可以爲榮，適足以見笑而自點耳。", "書辭宜答，會東從上來，又迫賤事，相見日淺，卒卒無須臾之間，得竭志意。今少卿抱不測之罪，涉旬月，迫季冬，僕又薄從上雍，恐卒然不可爲諱，是僕終已不得舒憤懣以曉左右，則長逝者魂魄私恨無窮。請略陳固陋。闕然久不報，幸勿爲過。", "僕聞之：修身者，智之符也；愛施者，仁之端也；取予者，義之表也；恥辱者，勇之決也；立名者，行之極也。士有此五者，然後可以託於世，而列於君子之林矣。故禍莫憯於欲利，悲莫痛於傷心，行莫醜於辱先，詬莫大於宮刑。刑餘之人，無所比數，非一世也，所從來遠矣。昔衛靈公與雍渠同載，孔子適陳；商鞅因景監見，趙良寒心；同子參乘，袁絲變色：自古而恥之！夫中材之人，事有關於宦豎，莫不傷氣，而況於慷慨之士乎！如今朝廷雖乏人，奈何令刀鋸之餘，薦天下之豪俊哉！僕賴先人緒業，得待罪輦轂下，二十餘年矣。所以自惟：上之，不能納忠效信，有奇策材力之譽，自結明主；次之，又不能拾遺補闕，招賢進能，顯巖穴之士；外之，不能備行伍，攻城野戰，有斬將搴旗之功；下之，不能積日累勞，取尊官厚祿，以爲宗族交遊光寵。四者無一遂，苟合取容，無所短長之效，可見於此矣。曏者，僕亦嘗廁下大夫之列，陪奉外廷末議。不以此時引綱維，盡思慮，今已虧形爲掃除之隸，在闒茸之中，乃欲仰首伸眉，論列是非，不亦輕朝廷、羞當世之士邪？嗟乎！嗟乎！如僕尚何言哉！尚何言哉！", "且事本末未易明也。僕少負不羈之才，長無鄉曲之譽，主上幸以先人之故，使得奏薄伎，出入周衛之中。僕以爲戴盆何以望天，故絕賓客之知，忘室家之業，日夜思竭其不肖之才力，務一心營職，以求親媚於主上。而事乃有大謬不然者！", "夫僕與李陵俱居門下，素非能相善也。趨舍異路，未嘗銜杯酒，接殷勤之餘歡。然僕觀其爲人，自守奇士，事親孝，與士信，臨財廉，取與義，分別有讓，恭儉下人，常思奮不顧身，以殉國家之急。其素所蓄積也，僕以爲有國士之風。夫人臣出萬死不顧一生之計，赴公家之難，斯已奇矣。今舉事一不當，而全軀保妻子之臣隨而媒櫱其短，僕誠私心痛之。且李陵提步卒不滿五千，深踐戎馬之地，足歷王庭，垂餌虎口，橫挑強胡，仰億萬之師，與單於連戰十有餘日，所殺過當。虜救死扶傷不給，旃裘之君長鹹震怖，乃悉徵其左、右賢王，舉引弓之人，一國共攻而圍之。轉鬥千里，矢盡道窮，救兵不至，士卒死傷如積。然陵一呼勞軍，士無不起，躬自流涕，沬血飲泣，更張空弮，冒白刃，北向爭死敵者。陵未沒時，使有來報，漢公卿王侯皆奉觴上壽。後數日，陵敗書聞，主上爲之食不甘味，聽朝不怡。大臣憂懼，不知所出。僕竊不自料其卑賤，見主上慘愴怛悼，誠欲效其款款之愚，以爲李陵素與士大夫絕甘分少，能得人之死力，雖古之名將，不能過也。身雖陷敗，彼觀其意，且欲得其當而報於漢。事已無可奈何，其所摧敗，功亦足以暴於天下矣。僕懷欲陳之，而未有路，適會召問，即以此指，推言陵之功，欲以廣主上之意，塞睚眥之辭。未能盡明，明主不曉，以爲僕沮貳師，而爲李陵遊說，遂下於理。拳拳之忠，終不能自列。因爲誣上，卒從吏議。家貧，貨賂不足以自贖，交遊莫救視，左右親近不爲一言。身非木石，獨與法吏爲伍，深幽囹圄之中，誰可告訴者！此真少卿所親見，僕行事豈不然乎？李陵既生降，頹其家聲，而僕又佴之蠶室，重爲天下觀笑。悲夫！悲夫！事未易一二爲俗人言也。", "僕之先，非有剖符丹書之功，文史星曆，近乎卜祝之間，固主上所戲弄，倡優所畜，流俗之所輕也。假令僕伏法受誅，若九牛亡一毛，與螻蟻何以異？而世俗又不能與死節者次比，特以爲智窮罪極，不能自免，卒就死耳。何也？素所自樹立使然也。人固有一死，死或重於泰山，或輕於鴻毛，用之所趣異也。太上不辱先，其次不辱身，其次不辱理色，其次不辱辭令，其次詘體受辱，其次易服受辱，其次關木索、被箠楚受辱，其次剔毛髮、嬰金鐵受辱，其次毀肌膚、斷肢體受辱，最下腐刑極矣！傳曰“刑不上大夫。”此言士節不可不勉勵也。猛虎在深山，百獸震恐，及在檻阱之中，搖尾而求食，積威約之漸也。故士有畫地爲牢，勢不可入；削木爲吏，議不可對，定計於鮮也。今交手足，受木索，暴肌膚，受榜箠，幽於圜牆之中。當此之時，見獄吏則頭搶地，視徒隸則心惕息。何者？積威約之勢也。及以至是，言不辱者，所謂強顏耳，曷足貴乎！且西伯，伯也，拘於羑里；李斯，相也，具於五刑；淮陰，王也，受械於陳；彭越、張敖，南面稱孤，繫獄抵罪；絳侯誅諸呂，權傾五伯，囚於請室；魏其，大將也，衣赭衣，關三木；季布爲朱家鉗奴；灌夫受辱於居室。此人皆身至王侯將相，聲聞鄰國，及罪至罔加，不能引決自裁，在塵埃之中。古今一體，安在其不辱也？由此言之，勇怯，勢也；強弱，形也。審矣，何足怪乎？夫人不能早自裁繩墨之外，以稍陵遲，至於鞭箠之間，乃欲引節，斯不亦遠乎！古人所以重施刑於大夫者，殆爲此也。", "夫人情莫不貪生惡死，念父母，顧妻子，至激於義理者不然，乃有所不得已也。今僕不幸，早失父母，無兄弟之親，獨身孤立，少卿視僕於妻子何如哉？且勇者不必死節，怯夫慕義，何處不勉焉！僕雖怯懦，欲苟活，亦頗識去就之分矣，何至自沉溺縲紲之辱哉！且夫臧獲婢妾，猶能引決，況僕之不得已乎？所以隱忍苟活，幽於糞土之中而不辭者，恨私心有所不盡，鄙陋沒世，而文采不表於後世也。", "古者富貴而名摩滅，不可勝記，唯倜儻非常之人稱焉。蓋文王拘而演《周易》；仲尼厄而作《春秋》；屈原放逐，乃賦《離騷》；左丘失明，厥有《國語》；孫子臏腳，《兵法》修列；不韋遷蜀，世傳《呂覽》；韓非囚秦，《說難》《孤憤》；《詩》三百篇，大底賢聖發憤之所爲作也。此人皆意有所鬱結，不得通其道，故述往事、思來者。乃如左丘無目，孫子斷足，終不可用，退而論書策，以舒其憤，思垂空文以自見。", "僕竊不遜，近自託於無能之辭，網羅天下放失舊聞，略考其事，綜其終始，稽其成敗興壞之紀，上計軒轅，下至於茲，爲十表，本紀十二，書八章，世家三十，列傳七十，凡百三十篇。亦欲以究天人之際，通古今之變，成一家之言。草創未就，會遭此禍，惜其不成，是以就極刑而無慍色。僕誠已著此書，藏之名山，傳之其人，通邑大都，則僕償前辱之責，雖萬被戮，豈有悔哉！然此可爲智者道，難爲俗人言也！", "且負下未易居，下流多謗議。僕以口語遇遭此禍，重爲鄉黨所戮笑，以污辱先人，亦何面目覆上父母之丘墓乎？雖累百世，垢彌甚耳！是以腸一日而九回，居則忽忽若有所亡，出則不知其所往。每念斯恥，汗未嘗不發背沾衣也！身直爲閨閤之臣，寧得自引深藏巖穴邪？故且從俗浮沉，與時俯仰，以通其狂惑。今少卿乃教以推賢進士，無乃與僕私心剌謬乎？今雖欲自彫琢，曼辭以自飾，無益，於俗不信，適足取辱耳。要之，死日然後是非乃定。書不能悉意，略陳固陋。謹再拜。"];
+document.addEventListener('touchstart',function(e){
+  var t=e.target;
+  while(t && t!==document){
+    var cn=t.className?String(t.className):'';
+    if(cn.indexOf('storig')>=0||cn.indexOf('stgo')>=0){ e.preventDefault(); openBaoShuImpl(); return; }
+    t=t.parentNode;
+  }
+},{capture:true,passive:false});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  while(t && t!==document){
+    var cn=t.className?String(t.className):'';
+    if(cn.indexOf('storig')>=0||cn.indexOf('stgo')>=0){ e.preventDefault(); openBaoShuImpl(); return; }
+    t=t.parentNode;
+  }
+},true);
+window.openBaoShu=function(){ openBaoShuImpl(); };
+function ensureBao(){
+  var b=document.getElementById('bsInner'); if(!b||b.__d) return; b.__d=1;
+  b.innerHTML='<div class="bhead">司马迁 · 报任安书</div>'+ST_SRC.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')
+    +'<div class="bsdiv">白　话</div><div class="bsbai">'+ST_BAI.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div>';
+}
+function openBaoShuImpl(){ ensureBao(); var el=$('#bao'); if(el) el.classList.add('on'); var b=document.getElementById('bsBody'); if(b) b.scrollTop=0; }
+function closeBaoShu(){ var el=$('#bao'); if(el) el.classList.remove('on'); }
+function ensureStory(){
+  var box=document.getElementById('stInner'); if(!box||box.__done) return;
+  box.__done=1;
+  var h='';
+  ST_LIFE.forEach(function(it){ h+=stMu(it) });
+  h+='<div class="bstl"><b>报任安书</b><i>一封回信</i></div>';
+  ST_BAO.forEach(function(it){ h+=stMu(it) });
+  h+='<div style="text-align:center"><button class="storig" onclick="openBaoShuImpl()">报任安书 · 原文</button></div>';
+  h+='<div class="stend stgo">据《史记·太史公自序》《汉书·司马迁传》</div>';
+  box.innerHTML=h;
+  var obs=box.querySelectorAll('.storig,.stgo');
+  for(var i=0;i<obs.length;i++){(function(el){
+    el.addEventListener('touchend',function(e){ e.preventDefault(); openBaoShuImpl(); },{passive:false});
+  })(obs[i]);}
+}
+function openStory(){
+  ensureStory();
+  var el=document.getElementById('story'); if(!el) return;
+  el.classList.add('on');
+  var b=document.getElementById('stBody');
+  if(b){
+    b.style.overflowAnchor='none';
+    var zero=function(){ try{ b.scrollTop=0; b.scrollLeft=0; b.scrollTo(0,0); }catch(e){} };
+    zero();
+    [0,50,120,260,500,900].forEach(function(t){ setTimeout(zero,t); });
+  }
+  var t=document.getElementById('stTitle'); if(t) t.textContent='卷　外';
+}
+function closeStory(){ var el=document.getElementById('story'); if(el) el.classList.remove('on'); }
+$('#stBack').onclick=closeStory;
+$('#bsBack').onclick=closeBaoShu;
+/* 书封点击兜底：命中书封区域即打开卷外 */
+document.addEventListener('click', function(e){
+  if(document.getElementById('story') && document.getElementById('story').classList.contains('on')) return;
+  var h=document.querySelector('#heroHost .hero');
+  if(!h || !document.querySelector('.pin.on#pin-dian')) return;
+  var r=h.getBoundingClientRect();
+  if(r.height<=0) return;
+  if(e.clientY>=r.top-4 && e.clientY<=r.bottom && e.clientX>=r.left && e.clientX<=r.right){
+    e.stopPropagation(); e.preventDefault(); openStory();
+  }
+}, true);
+$('#btnSearch').onclick=openSearch;
+$('#btnMarks').onclick=function(){ location.hash='#/marks' };
+$('#mkBack').onclick=function(){ location.hash='#/'+curTabId() };
+$('#rdMode').onclick=function(){
+  switchMode(S.mode==='bai'?'yuan':(S.mode==='yuan'?'dui':'bai'));
+};
+$('#btnTheme').onclick=function(){ setTheme(S.theme==='night'?'day':'night'); };
+$('#slClose').onclick=closeSearch;
+$('#slInput').oninput=runSearch;
+$('#rdBack').onclick=function(){ closeReader(false) };
+$('#rdToc').onclick=function(){ openSheet('toc') };
+$('#rdAa').onclick=function(){ openSheet('font') };
+$('#rdTop').onclick=function(){
+  var b=$('#rdBody'); if(!b) return;
+  if(S.vert){ var rw=b.scrollWidth-b.clientWidth; b.scrollTo({left:Math.max(0,rw),behavior:'smooth'}); }
+  else b.scrollTo({top:0,behavior:'smooth'});
+};
+$('#shClose').onclick=closeSheet;
+$('#mask').onclick=closeSheet;
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){ closeSearch(); closeSheet(); if($('#reader').classList.contains('on')) closeReader(false); }
+});
+window.addEventListener('hashchange',route);
+
+/* ================= 横滑切换板块（直接切换，无动画） ================= */
+(function(){
+  var TABS=['ren','shi','dian','ti','ju'];
+  var sx=0, sy=0, st=0, dx=0, tracking=false, axis=0, lockT=0, hist=[];
+  function blocked(){
+    var m=document.getElementById('mask');
+    return document.querySelector('.reader.on') || document.querySelector('.marks.on')
+      || document.querySelector('.search.on') || (m && m.classList.contains('on'));
+  }
+  function curPage(){
+    var p=document.querySelector('.pin.on');
+    return p ? p.id.replace('pin-','') : 'dian';
+  }
+  function go(dir){
+    var i=TABS.indexOf(curPage()), n=i+dir;
+    if(n<0||n>=TABS.length) return;
+    lockT=Date.now();
+    window.__noVeil=true; setTimeout(function(){ window.__noVeil=false; },300);
+    location.hash='#/'+TABS[n];
+    route();
+  }
+  document.addEventListener('touchstart', function(e){
+    if(Date.now()-lockT<450) return;
+    tracking=false; axis=0; dx=0;
+    if(e.touches.length!==1) return;
+    var t=e.touches[0], el=e.target;
+    if(!el || !el.closest) return;
+    if(el.closest('input,textarea,.bsw,.chips,.rail')) return;
+    if(blocked()) return;
+    sx=t.clientX; sy=t.clientY; st=Date.now(); hist=[]; tracking=true;
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(!tracking) return;
+    var t=e.touches[0], ddx=t.clientX-sx, ddy=t.clientY-sy;
+    if(axis===0){
+      if(Math.abs(ddx)>8 && Math.abs(ddx)>Math.abs(ddy)*1.3) axis=1;
+      else if(Math.abs(ddy)>8) { axis=2; return; }
+      else return;
+    }
+    if(axis!==1) return;
+    if(e.cancelable) e.preventDefault();
+    dx=ddx;
+    hist.push({t:Date.now(), x:dx});
+    if(hist.length>6) hist.shift();
+  }, {passive:false});
+  document.addEventListener('touchend', function(){
+    if(!tracking) return;
+    tracking=false;
+    if(axis!==1) return;
+    var W=window.innerWidth, dt=Date.now()-st, v=0;
+    if(hist.length>=2){
+      var a0=hist[0], a1=hist[hist.length-1];
+      v=(a1.x-a0.x)/((a1.t-a0.t)||1);
+    }
+    var go2 = (Math.abs(dx)>W*0.22) || (Math.abs(v)>W*0.35) || (dt<260 && Math.abs(dx)>W*0.12);
+    if(go2 && dx<0) go(1);
+    else if(go2 && dx>0) go(-1);
+    dx=0;
+  }, {passive:true});
+  document.addEventListener('touchcancel', function(){ tracking=false; axis=0; }, {passive:true});
+})();
+
+/* ================= 启动 ================= */
+try{
+  if(localStorage.getItem('sj_build')!=='m1'){
+    localStorage.removeItem('sj_fs');
+    localStorage.setItem('sj_build','m1');
+  }
+}catch(e){}
+try{ var th=localStorage.getItem('sj_theme'); if(th) setTheme(th); }catch(e){}
+try{ if(localStorage.getItem('sj_fs')) S.fs=parseInt(localStorage.getItem('sj_fs'),10)||17; }catch(e){}
+try{ S.fw=parseInt(localStorage.getItem('sj_fw'),10)||400; }catch(e){}
+if(!(S.fw===285||S.fw===300||S.fw===400)) S.fw=400;
+document.documentElement.style.setProperty('--rw', S.fw||400);
+document.documentElement.setAttribute('data-fw', S.fw||400);
+if(location.hash && location.hash!=='#' && location.hash!=='#/'){ route(); }
+else{
+  var pg='dian';
+  try{ var s0=localStorage.getItem('sj_page'); if(s0 && ['ren','shi','dian','ti','ju'].indexOf(s0)>=0) pg=s0; }catch(e){}
+  setTab(pg);
+  $('#pin-'+pg).classList.add('on');
+  if(pg==='ren') renderRen();
+  else if(pg==='shi') renderShi();
+  else if(pg==='ti') renderTi();
+  else if(pg==='ju') window.renderJu();
+  else renderDian();
+  measurePh();
+  if(pg==='dian') measureHero();
+  var hp0=document.getElementById('heroHost');
+  if(hp0) hp0.style.display=(pg==='dian')?'block':'none';
+}
+</script>
+</body>
+</html>
